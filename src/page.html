@@ -1,61 +1,336 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Asisten Penawaran Mebel · Purwarupa</title><style>
-*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#d9dbd5;display:flex;justify-content:center}
-.app{width:100%;max-width:460px;height:100dvh;display:flex;flex-direction:column;background:#efeae2}
-header{background:#1f6f43;color:#fff;padding:10px 14px;display:flex;gap:12px;align-items:center}
-.av{width:38px;height:38px;border-radius:50%;background:#fff;color:#1f6f43;display:grid;place-items:center;font-weight:700;flex:none}
-header b{font-size:15px}header small{opacity:.85;display:block;font-size:12px}
-.tabs{display:flex;background:#1f6f43}.tabs button{flex:1;border:0;background:none;color:#cfe6d8;padding:8px;font-size:13px;font-weight:600;cursor:pointer;border-bottom:3px solid transparent}
-.tabs button.on{color:#fff;border-color:#fff}
-#log{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:6px}
-.m{max-width:85%;padding:7px 10px;border-radius:8px;font-size:14px;line-height:1.42;white-space:pre-wrap;box-shadow:0 1px .5px #0002}
-.u{align-self:flex-end;background:#d9fdd3}.b{align-self:flex-start;background:#fff}
-.t{font-size:10.5px;color:#667;text-align:right;margin-top:3px}
-.tag{display:inline-block;background:#fde2e2;color:#a33;border-radius:4px;padding:1px 6px;font-size:11px;margin-top:5px}
-.ok{display:inline-block;background:#fff4cf;color:#7a5b00;border-radius:4px;padding:1px 6px;font-size:11px;margin-top:5px}
-.chips{display:flex;gap:6px;overflow-x:auto;padding:6px 10px}
-.chips button{flex:none;border:1px solid #1f6f43;background:#fff;color:#1f6f43;border-radius:14px;padding:5px 10px;font-size:12px;cursor:pointer}
-form.chat{display:flex;gap:8px;padding:8px;background:#f0f2f5}form.chat input{flex:1;border:0;border-radius:20px;padding:10px 14px;font-size:14px}
-form.chat button{border:0;border-radius:50%;width:42px;height:42px;background:#1f6f43;color:#fff;font-size:18px;cursor:pointer}
-#quote{flex:1;overflow:auto;padding:12px;display:none}
-.card{background:#fff;border-radius:10px;padding:12px;margin-bottom:10px;box-shadow:0 1px .5px #0002}
-.row{display:flex;gap:6px;align-items:center;margin:6px 0}.row select,.row input{border:1px solid #ccd;border-radius:6px;padding:7px;font-size:13px}
-.row select.p{flex:1;min-width:0}.row input.q{width:54px}.row select.f{width:110px}
-label{font-size:12px;color:#556;display:block;margin-top:8px}.full{width:100%;border:1px solid #ccd;border-radius:6px;padding:8px;font-size:13px}
-.btn{border:0;background:#1f6f43;color:#fff;border-radius:8px;padding:10px 14px;font-size:14px;cursor:pointer;width:100%;margin-top:10px}
-.lnk{border:0;background:none;color:#1f6f43;font-size:13px;cursor:pointer;padding:4px 0}
-pre{white-space:pre-wrap;font-family:inherit;font-size:13.5px;margin:0}
-.foot{font-size:10.5px;color:#667;text-align:center;padding:4px 8px 8px}
-</style></head><body><div class="app">
-<header><div class="av">MJ</div><div><b>Mebel Jati Tahunan</b><small>Asisten Penawaran · dijawab dari katalog toko</small></div></header>
-<div class="tabs"><button class="on" data-v="chat">Chat</button><button data-v="quote">Buat Penawaran</button></div>
-<div id="log"><div class="m b">Halo! Saya asisten workshop mebel jati Tahunan, Jepara. Silakan tanya harga, ukuran, warna, lama produksi, pembayaran, atau pengiriman.<div class="t">asisten</div></div></div>
-<div class="chips" id="chips"><button>Harga kursi makan jati minimalis?</button><button>Lemari 3 pintu finishingnya apa saja?</button><button>Bufet TV 160 jadi berapa hari?</button><button>Bisa diskon 15% beli 10 kursi?</button><button>Kirim ke Semarang ongkirnya gimana?</button></div>
-<form class="chat" id="f"><input id="q" placeholder="Ketik pesan" autocomplete="off" maxlength="300"><button aria-label="Kirim">&#10148;</button></form>
-<div id="quote"><div class="card"><b>Draf penawaran</b><div id="items"></div><button class="lnk" id="add">+ tambah produk</button>
-<label>Nama pembeli</label><input class="full" id="nama" value="Ibu Sari"><label>Tujuan kirim</label><input class="full" id="tujuan" value="Kudus">
-<button class="btn" id="go">Susun draf penawaran</button></div><div id="out"></div></div>
-<div class="foot">Purwarupa tugas Kecerdasan Buatan · Muhammad Rizky (231250000522) · data katalog adalah contoh</div></div>
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1f6f43">
+<title>Asisten Mebel Jati Tahunan</title>
+<style>
+/* Font: system-ui. Alasan: terasa native seperti aplikasi chat di ponsel pembeli dan tanpa waktu muat font. */
+:root{
+  --bg:#f7f6f3;--surface:#ffffff;--muted:#efede8;--line:#e2dfd8;--text:#1d1c1a;--sub:#6b675f;
+  --accent:#1f6f43;--accent-ink:#ffffff;--accent-soft:#e6f1ea;--warn-bg:#fff4e0;--warn:#8a5a00;
+  --r-s:8px;--r-m:14px;--r-l:20px;
+}
+[data-theme="dark"]{
+  --bg:#141413;--surface:#1d1d1b;--muted:#262624;--line:#33322f;--text:#ecebe7;--sub:#a3a097;
+  --accent:#3f9a68;--accent-ink:#0f1a14;--accent-soft:#1e3328;--warn-bg:#3a2c12;--warn:#f0c873;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+button,textarea,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.app{display:flex;flex-direction:column;height:100dvh}
+
+/* header */
+header{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--surface)}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.logo{width:36px;height:36px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:700;font-size:14px;flex:none}
+.brand b{display:block;font-size:15px;line-height:1.2}
+.brand small{display:block;color:var(--sub);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hbtn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);border-radius:var(--r-s);padding:7px 10px;font-size:13.5px}
+.hbtn:hover{background:var(--muted)}
+.hbtn.icon{padding:7px}
+.hbtn svg{width:18px;height:18px}
+.hbtn .lbl{display:inline}
+@media (max-width:560px){.hbtn .lbl{display:none}.hbtn{padding:7px}}
+
+/* conversation */
+main{flex:1;overflow-y:auto;scroll-behavior:smooth}
+.col{max-width:760px;margin:0 auto;padding:20px 16px 8px}
+.empty{padding:8vh 0 12px}
+.empty h1{font-size:26px;line-height:1.25;margin:0 0 6px;font-weight:650;letter-spacing:-.01em}
+.empty p{margin:0 0 22px;color:var(--sub)}
+.starters{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:560px){.starters{grid-template-columns:1fr}}
+.starter{text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:var(--r-m);padding:12px 14px}
+.starter:hover{border-color:var(--accent)}
+.starter b{display:block;font-size:14px;font-weight:600}
+.starter span{color:var(--sub);font-size:13px}
+
+.msg{display:flex;gap:10px;margin:0 0 18px}
+.msg.user{justify-content:flex-end}
+.msg.user .bubble{background:var(--accent);color:var(--accent-ink);border-radius:var(--r-l) var(--r-l) 6px var(--r-l);padding:9px 14px;max-width:80%;white-space:pre-wrap;word-wrap:break-word}
+.av{width:28px;height:28px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-size:11px;font-weight:700;flex:none;margin-top:2px}
+.bot{flex:1;min-width:0}
+.bot .content{word-wrap:break-word}
+.bot .content p{margin:0 0 8px}.bot .content p:last-child{margin:0}
+.bot .content ul,.bot .content ol{margin:4px 0 8px;padding-left:20px}
+.status{color:var(--sub);font-size:13.5px;display:flex;align-items:center;gap:8px}
+.dots{display:inline-flex;gap:3px}.dots i{width:5px;height:5px;border-radius:50%;background:var(--sub);animation:b 1.2s infinite ease-in-out}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes b{0%,80%,100%{opacity:.25}40%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.dots i{animation:none;opacity:.6}main{scroll-behavior:auto}}
+.handoff{margin-top:10px;background:var(--warn-bg);color:var(--warn);border-radius:var(--r-s);padding:8px 10px;font-size:13.5px}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px;color:var(--sub);font-size:12.5px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:2px 9px;background:var(--surface)}
+.act{border:0;background:none;color:var(--sub);padding:3px 6px;border-radius:6px;font-size:12.5px}
+.act:hover{background:var(--muted);color:var(--text)}
+.err{color:#b3261e}
+
+/* quote card */
+.qcard{border:1px solid var(--line);background:var(--surface);border-radius:var(--r-m);overflow:hidden;margin-top:2px}
+.qhead{padding:12px 14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.qhead b{font-size:14.5px}.qhead span{color:var(--sub);font-size:12.5px}
+table.q{width:100%;border-collapse:collapse;font-size:13.5px}
+table.q td,table.q th{padding:7px 14px;text-align:left;border-bottom:1px solid var(--line)}
+table.q th{color:var(--sub);font-weight:500;font-size:12.5px}
+table.q td.n,table.q th.n{text-align:right;white-space:nowrap}
+table.q tr.tot td{font-weight:650;border-bottom:0}
+.qfoot{padding:10px 14px;background:var(--muted);font-size:13.5px;display:grid;gap:2px}
+.draft{padding:12px 14px;border-top:1px solid var(--line)}
+.draft h4{margin:0 0 6px;font-size:13px;color:var(--sub);font-weight:500}
+.pending{display:inline-block;margin-top:10px;background:var(--warn-bg);color:var(--warn);border-radius:6px;padding:3px 8px;font-size:12.5px}
+
+/* jump + composer */
+.jump{position:fixed;left:50%;transform:translateX(-50%);bottom:132px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:13px;display:none;box-shadow:0 2px 8px #0002}
+footer{background:var(--bg);padding:6px 16px calc(10px + env(safe-area-inset-bottom))}
+.composer{max-width:760px;margin:0 auto;border:1px solid var(--line);background:var(--surface);border-radius:var(--r-l);display:flex;align-items:flex-end;gap:8px;padding:8px 8px 8px 14px}
+.composer:focus-within{border-color:var(--accent)}
+textarea{flex:1;border:0;outline:none !important;resize:none;background:transparent;max-height:160px;padding:6px 0;line-height:1.45}
+.send{width:38px;height:38px;border-radius:50%;border:0;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;flex:none}
+.send:disabled{opacity:.35;cursor:default}
+.send svg{width:18px;height:18px}
+.note .long{display:inline}@media (max-width:560px){.note .long{display:none}}
+.note{max-width:760px;margin:6px auto 0;text-align:center;color:var(--sub);font-size:12px}
+
+/* dialog */
+dialog{border:0;border-radius:var(--r-l);padding:0;width:min(560px,94vw);background:var(--surface);color:var(--text)}
+dialog::backdrop{background:#0006}
+.dhead{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
+.dhead h2{font-size:17px;margin:0}
+.dbody{padding:14px 18px;display:grid;gap:12px;max-height:65vh;overflow:auto}
+.item{display:grid;grid-template-columns:1fr 64px 120px 32px;gap:6px;align-items:center}
+@media (max-width:480px){.item{grid-template-columns:1fr 56px;}.item .fin{grid-column:1}.item .rm{grid-column:2}}
+.field{display:grid;gap:4px}.field label{font-size:12.5px;color:var(--sub)}
+.inp{border:1px solid var(--line);background:var(--bg);border-radius:var(--r-s);padding:8px 10px;width:100%}
+.rm{border:0;background:none;color:var(--sub);font-size:18px}
+.link{border:0;background:none;color:var(--accent);padding:0;justify-self:start;font-size:14px}
+.dfoot{display:flex;justify-content:flex-end;gap:8px;padding:12px 18px;border-top:1px solid var(--line)}
+.btn{border:0;border-radius:var(--r-s);padding:9px 16px;background:var(--accent);color:var(--accent-ink);font-weight:600}
+.btn.ghost{background:none;border:1px solid var(--line);color:var(--text);font-weight:500}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand">
+      <div class="logo" aria-hidden="true">MJ</div>
+      <div><b>Mebel Jati Tahunan</b><small>Asisten AI · menjawab dari katalog toko</small></div>
+    </div>
+    <button class="hbtn" id="openQuote" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg><span class="lbl">Buat penawaran</span>
+    </button>
+    <button class="hbtn icon" id="newChat" aria-label="Percakapan baru" title="Percakapan baru">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+    </button>
+    <button class="hbtn icon" id="theme" aria-label="Ganti tema terang/gelap" title="Tema">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg>
+    </button>
+  </header>
+
+  <main id="scroller">
+    <div class="col">
+      <section class="empty" id="empty">
+        <h1>Mau cari mebel jati apa?</h1>
+        <p>Tanyakan harga, ukuran, warna, lama produksi, pembayaran, atau pengiriman. Jawaban diambil dari katalog toko; hal di luar katalog diteruskan ke pemilik.</p>
+        <div class="starters">
+          <button class="starter" data-q="Berapa harga kursi makan jati minimalis?"><b>Harga kursi makan</b><span>Kursi makan jati minimalis</span></button>
+          <button class="starter" data-q="Lemari pakaian 3 pintu ukurannya berapa dan finishingnya apa saja?"><b>Lemari 3 pintu</b><span>Ukuran dan pilihan warna</span></button>
+          <button class="starter" data-q="Kalau pesan bufet TV 160 hari ini, kira-kira kapan jadi?"><b>Lama produksi</b><span>Bufet TV 160</span></button>
+          <button class="starter" data-q="Kalau dikirim ke Semarang ongkirnya bagaimana dan DP-nya berapa?"><b>Pengiriman & DP</b><span>Luar kota Jepara</span></button>
+        </div>
+      </section>
+      <div id="log" role="log" aria-live="polite" aria-relevant="additions"></div>
+    </div>
+  </main>
+  <button class="jump" id="jump">Ke pesan terbaru</button>
+
+  <footer>
+    <form class="composer" id="form">
+      <label class="sr" for="q">Tulis pesan</label>
+      <textarea id="q" rows="1" maxlength="400" placeholder="Tulis pertanyaan…" autocomplete="off"></textarea>
+      <button class="send" id="send" type="submit" aria-label="Kirim" disabled>
+        <svg id="icoSend" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+        <svg id="icoStop" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:none"><rect x="7" y="7" width="10" height="10" rx="1.5"/></svg>
+      </button>
+    </form>
+    <div class="note">Asisten AI dapat keliru · harga final dikonfirmasi pemilik · katalog demo adalah data contoh<span class="long"> · Purwarupa tugas Kecerdasan Buatan, Muhammad Rizky (231250000522)</span></div>
+  </footer>
+</div>
+
+<dialog id="dlg" aria-labelledby="dlgTitle">
+  <form method="dialog" id="qform">
+    <div class="dhead"><h2 id="dlgTitle">Buat draf penawaran</h2><button class="rm" value="cancel" aria-label="Tutup">×</button></div>
+    <div class="dbody">
+      <div id="items"></div>
+      <button type="button" class="link" id="addItem">+ Tambah produk</button>
+      <div class="field"><label for="nama">Nama pembeli</label><input class="inp" id="nama" placeholder="Nama pembeli"></div>
+      <div class="field"><label for="tujuan">Kota tujuan kirim</label><input class="inp" id="tujuan" placeholder="Kota tujuan"></div>
+    </div>
+    <div class="dfoot"><button class="btn ghost" value="cancel">Batal</button><button class="btn" id="mkQuote" value="ok">Susun penawaran</button></div>
+  </form>
+</dialog>
+
 <script>
-const $=s=>document.querySelector(s),log=$('#log');let PROD=[];
-function bubble(txt,cls,meta,badge){const d=document.createElement('div');d.className='m '+cls;d.textContent=txt.replace('[TERUSKAN]','').trim();
- if(txt.includes('[TERUSKAN]')){const s=document.createElement('div');s.className='tag';s.textContent='diteruskan ke pemilik';d.appendChild(s)}
- if(meta){const m=document.createElement('div');m.className='t';m.textContent=meta;d.appendChild(m)}log.appendChild(d);log.scrollTop=1e9;return d}
-async function ask(q){bubble(q,'u');const w=bubble('mengetik…','b');
- try{const r=await fetch('/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q})});const j=await r.json();w.remove();
- bubble(j.text,'b',(j.sec?j.sec.toFixed(1)+' dtk':'')+(j.src?' · konteks: '+j.src.join(', '):''))}catch(e){w.remove();bubble('Koneksi gagal. [TERUSKAN]','b')}}
-$('#f').onsubmit=e=>{e.preventDefault();const v=$('#q').value.trim();if(v){ask(v);$('#q').value=''}};
-document.querySelectorAll('#chips button').forEach(b=>b.onclick=()=>ask(b.textContent));
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
- const c=b.dataset.v==='chat';log.style.display=c?'flex':'none';$('#chips').style.display=c?'flex':'none';$('#f').style.display=c?'flex':'none';$('#quote').style.display=c?'none':'block'});
-function row(kode='KM-02',qty=6){const d=document.createElement('div');d.className='row';
- d.innerHTML=`<select class="p">${PROD.map(p=>`<option value="${p.kode}" ${p.kode===kode?'selected':''}>${p.nama}</option>`).join('')}</select><input class="q" type="number" min="1" max="50" value="${qty}"><select class="f"><option>walnut</option><option>natural doff</option><option>salak brown</option><option>hitam</option></select>`;$('#items').appendChild(d)}
-fetch('/katalog').then(r=>r.json()).then(k=>{PROD=k.produk;row('KM-02',6);row('MM-06',1)});
-$('#add').onclick=()=>row(PROD[0].kode,1);
-$('#go').onclick=async()=>{const item=[...document.querySelectorAll('#items .row')].map(r=>[r.querySelector('.p').value,+r.querySelector('.q').value,r.querySelector('.f').value]);
- const o=$('#out');o.innerHTML='<div class="card">Menyusun draf…</div>';
- try{const r=await fetch('/quote',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({item,nama:$('#nama').value,tujuan:$('#tujuan').value})});const j=await r.json();
- o.innerHTML='';const a=document.createElement('div');a.className='card';a.innerHTML='<b>Angka dihitung sistem</b>';const p1=document.createElement('pre');p1.textContent=j.fakta||'';a.appendChild(p1);o.appendChild(a);
- const b=document.createElement('div');b.className='card';b.innerHTML='<b>Draf pesan (GenAI)</b>';const p2=document.createElement('pre');p2.textContent=j.text;b.appendChild(p2);
- const s=document.createElement('div');s.className='ok';s.textContent='menunggu persetujuan pemilik sebelum dikirim'+(j.sec?' · '+j.sec.toFixed(1)+' dtk':'');b.appendChild(s);o.appendChild(b)}catch(e){o.innerHTML='<div class="card">Gagal menyusun draf.</div>'}};
-</script></body></html>
+const $ = (s) => document.querySelector(s);
+const log = $('#log'), scroller = $('#scroller'), q = $('#q'), send = $('#send');
+const KEY = 'mj-chat-v2';
+let history = [];          // {role, content, src?, quote?}
+let PROD = [], ctrl = null;
+
+/* ---------- tema ---------- */
+const savedTheme = localStorage.getItem('mj-theme');
+document.documentElement.dataset.theme = savedTheme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+$('#theme').onclick = () => { const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = t; localStorage.setItem('mj-theme', t); };
+
+/* ---------- util ---------- */
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const rp = (x) => 'Rp' + Math.round(x).toLocaleString('de-DE');
+function md(src) { // markdown minimal & aman: tebal, daftar, paragraf
+  const lines = esc(src).replace(/\s*\[([A-Z]{2,3}-\d{2,3})\]/g, ' ($1)').replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').split('\n');
+  let html = '', list = null;
+  for (const l of lines) {
+    const ul = l.match(/^\s*[-*•]\s+(.*)/), ol = l.match(/^\s*\d+[.)]\s+(.*)/);
+    if (ul || ol) { const t = ul ? 'ul' : 'ol'; if (list !== t) { if (list) html += `</${list}>`; html += `<${t}>`; list = t; } html += `<li>${(ul || ol)[1]}</li>`; continue; }
+    if (list) { html += `</${list}>`; list = null; }
+    if (l.trim()) html += `<p>${l}</p>`;
+  }
+  if (list) html += `</${list}>`;
+  return html;
+}
+const nearBottom = () => scroller.scrollHeight - scroller.scrollTop - scroller.clientHeight < 120;
+const toBottom = () => { scroller.scrollTop = scroller.scrollHeight; };
+scroller.addEventListener('scroll', () => { $('#jump').style.display = nearBottom() ? 'none' : 'block'; });
+$('#jump').onclick = toBottom;
+const save = () => localStorage.setItem(KEY, JSON.stringify(history.slice(-40)));
+function setBusy(b) {
+  $('#icoSend').style.display = b ? 'none' : ''; $('#icoStop').style.display = b ? '' : 'none';
+  send.setAttribute('aria-label', b ? 'Hentikan jawaban' : 'Kirim');
+  send.disabled = b ? false : !q.value.trim();
+}
+
+/* ---------- render ---------- */
+function userMsg(text) {
+  $('#empty').hidden = true;
+  const d = document.createElement('div'); d.className = 'msg user';
+  d.innerHTML = `<div class="bubble"></div>`; d.firstChild.textContent = text; log.appendChild(d); toBottom();
+}
+function botShell() {
+  $('#empty').hidden = true;
+  const d = document.createElement('div'); d.className = 'msg';
+  d.innerHTML = `<div class="av" aria-hidden="true">MJ</div><div class="bot"><div class="extra"></div><div class="content"></div><div class="slot"></div><div class="meta"></div></div>`;
+  log.appendChild(d); return d;
+}
+function finishBot(el, text, src, sec, isQuote, copyText) {
+  const handoff = text.includes('[TERUSKAN]');
+  const clean = text.replace(/\[TERUSKAN\]/g, '').trim();
+  el.querySelector('.content').innerHTML = md(clean);
+  if (handoff) el.querySelector('.slot').innerHTML = `<div class="handoff">Pertanyaan ini diteruskan ke pemilik toko, yang akan membalas langsung.</div>`;
+  if (isQuote) el.querySelector('.slot').innerHTML = `<span class="pending">Draf menunggu persetujuan pemilik sebelum dikirim ke pembeli</span>`;
+  const m = el.querySelector('.meta'); m.innerHTML = '';
+  if (src && src.length && !isQuote && !handoff) { const s = document.createElement('span'); s.textContent = 'Sumber katalog:'; m.appendChild(s);
+    src.slice(0, 3).forEach((p) => { const c = document.createElement('span'); c.className = 'chip'; c.textContent = p.kode; c.title = p.nama; m.appendChild(c); }); }
+  const cp = document.createElement('button'); cp.className = 'act'; cp.textContent = 'Salin';
+  cp.onclick = async () => { await navigator.clipboard.writeText(copyText || clean); cp.textContent = 'Tersalin'; setTimeout(() => (cp.textContent = 'Salin'), 1500); };
+  m.appendChild(cp);
+  if (sec) { const t = document.createElement('span'); t.textContent = `· ${sec.toFixed(1)} dtk`; m.appendChild(t); }
+}
+function quoteCard(Q) {
+  const rows = Q.rows.map((r) => `<tr><td>${esc(r.nama)}<br><span style="color:var(--sub);font-size:12px">${esc(r.kode)} · ${esc(r.finishing)}</span></td><td class="n">${r.qty}</td><td class="n">${rp(r.subtotal)}</td></tr>`).join('');
+  return `<div class="qcard"><div class="qhead"><b>Penawaran untuk ${esc(Q.nama)}</b><span>Tujuan: ${esc(Q.tujuan)}</span></div>
+  <table class="q"><thead><tr><th>Produk</th><th class="n">Qty</th><th class="n">Subtotal</th></tr></thead><tbody>${rows}
+  <tr class="tot"><td>Total</td><td></td><td class="n">${rp(Q.total)}</td></tr></tbody></table>
+  <div class="qfoot"><span>DP 50%: <b>${rp(Q.dp)}</b></span><span>Perkiraan selesai: <b>${esc(Q.selesai)}</b> (${Q.lama} hari produksi + ${Q.antrean} hari antrean)</span>
+  <span style="color:var(--sub);font-size:12.5px">Angka dihitung sistem dari katalog, bukan oleh AI.</span></div>
+  <div class="draft"><h4>Draf pesan WhatsApp (disusun AI)</h4><div class="dtext"></div></div></div>`;
+}
+
+/* ---------- stream ---------- */
+async function stream(path, payload, onMeta) {
+  const el = botShell(); const content = el.querySelector('.content');
+  content.innerHTML = `<div class="status"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="st">${path === '/quote' ? 'Menghitung penawaran…' : 'Mencari di katalog…'}</span></div>`;
+  setBusy(true); ctrl = new AbortController();
+  let text = '', meta = {}, sec = 0, target = content;
+  try {
+    const r = await fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), signal: ctrl.signal });
+    if (!r.ok) { const j = await r.json().catch(() => ({})); throw new Error(j.error || 'Server tidak merespons (' + r.status + ').'); }
+    const reader = r.body.getReader(), dec = new TextDecoder(); let buf = '';
+    for (;;) {
+      const { value, done } = await reader.read(); if (done) break;
+      buf += dec.decode(value, { stream: true }); let i;
+      while ((i = buf.indexOf('\n\n')) >= 0) {
+        const line = buf.slice(0, i).replace(/^data:\s*/, ''); buf = buf.slice(i + 2);
+        let ev; try { ev = JSON.parse(line); } catch { continue; }
+        if (ev.meta) { meta = ev.meta;
+          if (meta.quote) { el.querySelector('.extra').innerHTML = quoteCard(meta.quote); content.innerHTML = ''; target = el.querySelector('.dtext');
+            target.innerHTML = `<div class="status"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>Menyusun draf pesan, biasanya 20–40 detik…</div>`; toBottom(); }
+          else { const st = content.querySelector('.st'); if (st) st.textContent = 'Menyusun jawaban…'; } }
+        if (ev.t) { const stick = nearBottom(); text += ev.t; target.innerHTML = md(text.replace(/\[TERUSKAN\]/g, '')); if (stick) toBottom(); }
+        if (ev.done) sec = ev.sec;
+        if (ev.error) text = ev.error;
+      }
+    }
+    if (!text) text = 'Maaf, tidak ada jawaban. Silakan coba lagi.';
+  } catch (e) {
+    if (e.name === 'AbortError') text = text ? text + '\n\n(dihentikan)' : '(dihentikan)';
+    else { text = e.message; content.innerHTML = `<p class="err">${esc(text)}</p>`; setBusy(false); ctrl = null; return null; }
+  }
+  if (meta.quote) { target.innerHTML = md(text); finishBot(el, '', null, sec, true, text); el.querySelector('.content').remove(); }
+  else finishBot(el, text, meta.src, sec, false);
+  setBusy(false); ctrl = null; q.focus();
+  return { text, meta };
+}
+
+async function ask(text) {
+  const past = history.filter((m) => !m.quote).slice(-6).map(({ role, content }) => ({ role, content }));
+  userMsg(text); history.push({ role: 'user', content: text }); save();
+  const r = await stream('/ask', { q: text, history: past });
+  if (r) { history.push({ role: 'assistant', content: r.text, src: r.meta.src }); save(); }
+}
+
+/* ---------- composer ---------- */
+function grow() { q.style.height = 'auto'; q.style.height = Math.min(q.scrollHeight, 160) + 'px'; if (!ctrl) send.disabled = !q.value.trim(); }
+q.addEventListener('input', grow);
+q.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('#form').requestSubmit(); } });
+$('#form').onsubmit = (e) => { e.preventDefault(); if (ctrl) { ctrl.abort(); return; } const t = q.value.trim(); if (!t) return; q.value = ''; grow(); ask(t); };
+document.querySelectorAll('.starter').forEach((b) => (b.onclick = () => ask(b.dataset.q)));
+$('#newChat').onclick = () => { if (ctrl) ctrl.abort(); history = []; save(); log.innerHTML = ''; $('#empty').hidden = false; q.focus(); };
+
+/* ---------- penawaran ---------- */
+function itemRow(kode, qty, fin) {
+  const d = document.createElement('div'); d.className = 'item';
+  d.innerHTML = `<select class="inp p" aria-label="Produk">${PROD.map((p) => `<option value="${p.kode}" ${p.kode === kode ? 'selected' : ''}>${esc(p.nama)} · ${rp(p.harga)}</option>`).join('')}</select>
+  <input class="inp qty" type="number" min="1" max="50" value="${qty}" aria-label="Jumlah">
+  <select class="inp fin" aria-label="Finishing">${['natural doff', 'walnut', 'salak brown', 'hitam'].map((f) => `<option ${f === fin ? 'selected' : ''}>${f}</option>`).join('')}</select>
+  <button type="button" class="rm" aria-label="Hapus produk">×</button>`;
+  d.querySelector('.rm').onclick = () => { if ($('#items').children.length > 1) d.remove(); };
+  $('#items').appendChild(d);
+}
+fetch('/katalog').then((r) => r.json()).then((k) => { PROD = k.produk; itemRow('KM-02', 6, 'walnut'); itemRow('MM-06', 1, 'walnut'); });
+$('#addItem').onclick = () => itemRow(PROD[0].kode, 1, 'natural doff');
+$('#openQuote').onclick = () => { $('#dlg').showModal(); const s = document.querySelector('#items select'); if (s) s.focus(); };
+$('#qform').addEventListener('submit', (e) => {
+  if (e.submitter && e.submitter.value !== 'ok') return;
+  const item = [...document.querySelectorAll('#items .item')].map((r) => [r.querySelector('.p').value, +r.querySelector('.qty').value, r.querySelector('.fin').value]);
+  const nama = $('#nama').value.trim() || 'Bapak/Ibu', tujuan = $('#tujuan').value.trim() || '-';
+  const summary = 'Buat penawaran: ' + item.map(([k, n]) => `${n}× ${PROD.find((p) => p.kode === k).nama}`).join(', ') + ` untuk ${nama} (${tujuan})`;
+  userMsg(summary); history.push({ role: 'user', content: summary, quote: true }); save();
+  stream('/quote', { item, nama, tujuan }).then((r) => { if (r) { history.push({ role: 'assistant', content: r.text, quote: r.meta.quote }); save(); } });
+});
+
+/* ---------- pulihkan percakapan ---------- */
+try { history = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch { history = []; }
+for (const m of history) {
+  if (m.role === 'user') userMsg(m.content);
+  else { const el = botShell(); if (m.quote) { el.querySelector('.extra').innerHTML = quoteCard(m.quote); el.querySelector('.dtext').innerHTML = md(m.content); finishBot(el, '', null, 0, true, m.content); el.querySelector('.content').remove(); }
+         else finishBot(el, m.content, m.src, 0, false); }
+}
+if (history.length) toBottom();
+q.focus();
+</script>
+</body>
+</html>
