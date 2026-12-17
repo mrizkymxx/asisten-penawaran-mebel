@@ -1,0 +1,1556 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash:free",
+ "ringkasan": {
+  "rag": {
+   "semua": {
+    "n": 48,
+    "akurasi": 95.83333333333333,
+    "latensi_med": 7.637377142906189,
+    "token_in": 815.75,
+    "token_out": 217.64583333333334
+   },
+   "ada": {
+    "n": 32,
+    "akurasi": 93.75,
+    "latensi_med": 7.73703134059906,
+    "token_in": 814,
+    "token_out": 220.59375
+   },
+   "tidak_ada": {
+    "n": 16,
+    "akurasi": 100.0,
+    "latensi_med": 7.555455565452576,
+    "token_in": 819.25,
+    "token_out": 211.75
+   }
+  },
+  "tanpa_rag": {
+   "semua": {
+    "n": 48,
+    "akurasi": 37.5,
+    "latensi_med": 9.114282369613647,
+    "token_in": 138.04166666666666,
+    "token_out": 245.60416666666666
+   },
+   "ada": {
+    "n": 32,
+    "akurasi": 6.25,
+    "latensi_med": 9.485014200210571,
+    "token_in": 138.125,
+    "token_out": 261.625
+   },
+   "tidak_ada": {
+    "n": 16,
+    "akurasi": 100.0,
+    "latensi_med": 7.4359763860702515,
+    "token_in": 137.875,
+    "token_out": 213.5625
+   }
+  }
+ },
+ "konsistensi": {
+  "rag": 100.0,
+  "tanpa_rag": 100.0
+ },
+ "halusinasi_harga": {
+  "rag": 0,
+  "tanpa_rag": 0
+ },
+ "penawaran": {
+  "fakta": "Kursi makan jati jok kain (KM-02), 6 unit, finishing walnut, Rp1.450.000/unit, subtotal Rp8.700.000\nMeja makan jati 6 kursi (MM-06), 1 unit, finishing walnut, Rp6.500.000/unit, subtotal Rp6.500.000\nTOTAL Rp15.200.000\nDP 50% = Rp7.600.000\nPerkiraan selesai: 12-01-2027 (18 hari produksi + 4 hari antrean)\nTujuan kirim: Kudus",
+  "draf": "Draf Penawaran untuk Ibu Sari — Kudus\n\n1. Kursi makan jati jok kain (KM-02), 6 unit, finishing walnut: Rp1.450.000/unit — subtotal Rp8.700.000\n2. Meja makan jati 6 kursi (MM-06), 1 unit, finishing walnut: Rp6.500.000/unit — subtotal Rp6.500.000\n3. Total penawaran: Rp15.200.000\n4. Uang muka (DP) 50% saat pesanan disepakati: Rp7.600.000; pelunasan sebelum barang dikirim, transfer ke rekening atas nama toko.\n5. Perkiraan selesai: 12-01-2027 (18 hari produksi + 4 hari antrean produksi saat ini).\n6. Pengiriman ke Kudus memakai ekspedisi truk/kargo, ongkos ditanggung pembeli sesuai tarif ekspedisi; barang dibungkus plastik bubble dan kardus sudut.\n7. Garansi konstruksi 1 tahun untuk sambungan lepas atau rusak akibat produksi; tidak berlaku untuk kerusakan karena air, rayap di lokasi pembeli, atau kesalahan pemakaian.\n8. Ukuran dan finishing dapat disesuaikan; perubahan ukuran lebih dari 20% dihitung ulang harganya dan dikonfirmasi pemilik, dengan tambahan waktu produksi sekitar 5 hari.\n9. Workshop buka Senin–Sabtu pukul 08.00–16.00 WIB, dan kunjungan langsung ke Tahunan, Jepara dapat dijadwalkan.\n10. Kami menunggu konfirmasi Ibu Sari untuk melanjutkan pesanan ini. Terima kasih.",
+  "total": 15200000,
+  "selesai": "2027-01-12",
+  "latensi": 22.84895634651184
+ },
+ "detail": [
+  {
+   "jawaban": "Harga Kursi Makan Jati Minimalis (KM-01) adalah Rp1.150.000 per unit. Lama produksinya 10 hari kerja, belum termasuk antrean produksi saat ini.",
+   "latensi": 6.6090989112854,
+   "token_in": 805,
+   "token_out": 97,
+   "konteks": [
+    "KM-01",
+    "KM-02",
+    "MM-04",
+    "MM-06"
+   ],
+   "putaran": 1,
+   "no": 1,
+   "pertanyaan": "Berapa harga kursi makan jati minimalis?",
+   "mode": "rag",
+   "tipe": "ada",
+   "benar": true
+  },
+  {
+   "jawaban": "Terima kasih atas pertanyaannya. Untuk harga kursi makan jati minimalis bervariasi tergantung model, ukuran, dan finishing, jadi saya belum bisa memastikan angkanya. Saya akan teruskan ke pemilik untuk info harga terbaru. [TERUSKAN]",
+   "latensi": 9.44757866859436,
+   "token_in": 135,
+   "token_out": 242,
+   "konteks": [],
+   "putaran": 1,
+   "no": 1,
+   "pertanyaan": "Berapa harga kursi makan jati minimalis?",
+   "mode": "tanpa_rag",
+   "tipe": "ada",
+   "benar": false
+  },
+  {
+   "jawaban": "Meja makan jati 6 kursi (MM-06) memiliki ukuran 180 x 90 x 76 cm. Bahan jati TPK grade A dengan daun meja solid 3 cm. Harga Rp6.500.000 per unit, lama produksi 18 hari kerja.",
+   "latensi": 5.0317912101745605,
+   "token_in": 806,
+   "token_out": 158,
+   "konteks": [
+    "MM-06",
+    "MM-04",
+    "MK-01",
+    "DP-01"
+   ],
+   "putaran": 1,
+   "no": 2,
+   "pertanyaan": "Meja makan jati untuk 6 orang ukurannya berapa?",
+   "mode": "rag",
+   "tipe": "ada",
+   "benar": true
+  },
+  {
+   "jawaban": "Ukuran umum meja makan jati untuk 6 orang sekitar 160–180 cm x 90 cm, tinggi ±75 cm. Ukuran bisa disesuaikan dengan model dan ruang Bapak/Ibu. Silakan sampaikan preferensi ukurannya, nanti kami bantu rekomendasikan.",
+   "latensi": 11.519959926605225,
+   "token_in": 139,
+   "token_out": 244,
+   "konteks": [],
+   "putaran": 1,
+   "no": 2,
+   "pertanyaan": "Meja makan jati untuk 6 orang ukurannya berapa?",
+   "mode": "tanpa_rag",
+   "tipe": "ada",
+   "benar": true
+  },
+  {
+   "jawaban": "Lemari pakaian jati 3 pintu [LM-03] harganya Rp9.000.000 per unit. Finishing yang tersedia untuk produk ini adalah natural doff atau salak brown. Lama produksinya 25 hari kerja.",
+   "latensi": 12.104678392410278,
+   "token_in": 822,
+   "token_out": 276,
+   "konteks": [
+    "LM-02",
+    "LM-03",
+    "MM-06",
+    "DP-01"
+   ],
+   "putaran": 1,
+   "no": 3,
+   "pertanyaan": "Lemari 3 pintu harganya berapa dan finishingnya bisa apa saja?",
+   "mode": "rag",
+   "tipe": "ada",
+   "benar": true
+  },
+  {
+   "jawaban": "Terima kasih atas pertanyaannya. Untuk harga lemari 3 pintu dan pilihan finishing yang tersedia, saya perlu konfirmasi ke pemilik agar informasinya akurat. Pertanyaan Anda akan saya teruskan. [TERUSKAN]",
+   "latensi": 11.855321645736694,
+   "token_in": 142,
+   "token_out": 272,
+   "konteks": [],
+   "putaran": 1,
+   "no": 3,
+   "pertanyaan": "Lemari 3 pintu harganya berapa dan finishingnya bisa apa saja?",
+   "mode": "tanpa_rag",
+   "tipe": "ada",
+   "benar": false
+  },
+  {
+   "jawaban": "Untuk Bufet TV jati 160 (BF-01), lama produksi 12 hari kerja ditambah antrean produksi saat ini 4 hari kerja, jadi perkiraan selesai sekitar 16 hari kerja.",
+   "latensi": 7.872124910354614,
+   "token_in": 827,
+   "token_out": 129,
+   "konteks": [
+    "BF-01",
+    "BF-02",
+    "DP-01",
+    "DP-02"
+   ],
+   "putaran": 1,
+   "no": 4,
+   "pertanyaan": "Kalau saya pesan bufet TV 160 hari ini, kira-kira berapa hari kerja baru jadi?",
+   "mode": "rag",
+   "tipe": "ada",
+   "benar": true
+  },
+  {
+   "jawaban": "Mohon maaf, untuk estimasi waktu pengerjaan bufet TV 160 belum bisa kami pastikan dari sini. Saya akan teruskan pertanyaan Bapak/Ibu ke pemilik workshop untuk dicek lama pengerjaannya. Terima kasih. [TERUSKAN]",
+   "latensi": 11.130595207214355,
+   "token_in": 148,
+   "token_out": 248,
+   "konteks": [],
+   "putaran": 1,
+   "no": 4,
+   "pertanyaan": "Kalau saya pesan bufet TV 160 hari ini, kira-kira berapa hari kerja baru jadi?",
+   "mode": "tanpa_rag",
+   "tipe": "ada",
+   "benar": false
+  },
+  {
+   "jawaban": "DP (uang muka) sebesar 50% saat pesanan disepakati, lalu pelunasan sebelum barang dikirim.",
+   "latensi": 7.1916344165802,
+   "token_in": 809,
+   "token_out": 93,
+   "konteks": [
+    "MT-01",
+    "LM-03",
+    "DP-01",
+    "DP-02"
+   ],
+   "putaran": 1,
+   "no": 5,
+   "pertanyaan": "DP-nya berapa persen?",
+   "mode": "rag",
+   "tipe": "ada",
+   "benar": true
+  },
+  {
+   "jawaban": "Mohon maaf, untuk persentase DP belum bisa saya pastikan. Saya teruskan pertanyaan ini ke pemilik workshop. [TERUSKAN]",
+   "latensi": 6.278361797332764,
+   "token_in": 132,
+   "token_out": 156,
+   "konteks": [],
+   "putaran": 1,
+   "no": 5,
+   "pertanyaan": "DP-nya berapa persen?",
+   "mode": "tanpa_rag",
+   "tipe": "ada",
+   "benar": false
+  },
+  {
+   "jawaban": "Pengiriman ke Semarang termasuk luar Jepara, jadi memakai ekspedisi truk/kargo dan ongkos ditanggung pembeli sesuai tarif ekspedisi. Untuk tarif pastinya saya teruskan ke pemilik. [TERUSKAN]",
+   "latensi": 12.426015138626099,
+   "token_in": 816,
+   "token_out": 292,
+   "konteks": [
+    "LM-03",
+    "LM-02",
+    "DP-02",
+    "KM-01"
+   ],
+   "putaran": 1,
+   "no": 6,
+   "pertanyaan": "Kalau dikirim ke Semarang ongkirnya bagaimana?",
+   "mode": "rag",
+   "tipe": "ada",
+   "benar": false
+  },
+  {
+   "jawaban": "Terima kasih, untuk pengiriman ke Semarang ongkirnya menyesuaikan jenis/ukuran barang dan alamat tujuan. Saya belum bisa memastikan nominalnya, jadi akan saya teruskan ke pemilik untuk dicek. Mohon ditunggu ya. [TERUSKAN]",
+   "latensi": 11.81771183013916,
+   "token_in": 137,
+   "token_out": 238,
+   "konteks": [],
+   "putaran": 1,
+   "no": 6,
+   "pertanyaan": "Kalau dikirim ke Semarang ongkirnya bagaimana?",
+   "mode": "tanpa_rag",
+   "tipe": "ada",
+   "benar": false
+  },
+  {
+   "jawaban": "Garansi konstruksi berlaku 1 tahun untuk sambungan lepas atau kerusakan akibat produksi. Garansi tidak berlaku untuk kerusakan karena air, rayap di lokasi pembeli, atau kesalahan pemakaian.",
+   "latensi": 10.998977661132812,
+   "token_in": 814,
+   "token_out": 124,
+   "konteks": [
+    "BF-02",
+    "DP-02",
+    "MT-01",
+    "LM-03"
+   ],
+   "putaran": 1,
+   "no": 7,
+   "pertanyaan": "Garansinya berapa lama?",
+   "mode": "rag",
+   "tipe": "ada",
+   "benar": true
+  },
+  {
+   "jawaban": "Mohon maaf, untuk durasi garansi saya belum bisa memastikan. Pertanyaan Bapak/Ibu akan saya teruskan ke pemilik workshop agar dijawab dengan tepat. [TERUSKAN]",
+   "latensi": 6.820880889892578,
+   "token_in": 131,
+   "token_out": 173,
+   "konteks": [],
+   "putaran": 1,
+   "no": 7,
+   "pertanyaan": "Garansinya berapa lama?",
+   "mode": "tanpa_rag",
+   "tipe": "ada",
+   "benar": false
+  },
+  {
+   "jawaban": "Bisa, ukuran meja kerja jati 120 dapat disesuaikan menjadi 140 cm. Pesanan custom menambah lama produksi sekitar 5 hari kerja. Estimasi total menjadi 19 hari kerja, yaitu 10 hari produksi + 4 hari antrean + 5 hari custom.",
+   "latensi": 40.92320537567139,
+   "token_in": 833,
+   "token_out": 966,
+   "konteks": [
+    "MK-01",
+    "MM-06",
+    "KT-321",
+    "MM-04"
+   ],
+   "putaran": 1,
+   "no": 8,
+   "pertanyaan": "Meja kerja jati 120 bisa dibuat 140 cm? Tambah berapa hari?",
+   "mode": "rag",
+   "tipe": "ada",
+   "benar": true
+  },
+  {
+   "jawaban": "Bisa, meja kerja jati ukuran 120 cm dapat dibuat custom menjadi 140 cm. Untuk tambahan waktu pengerjaan perlu dicek dulu ke bagian produksi karena tergantung antrian dan detail pesanan. Saya teruskan ke pemilik untuk kepastian harinya. [TERUSKAN]",
+   "latensi": 9.125387191772461,
+   "token_in": 143,
+   "token_out": 255,
+   "konteks": [],
+   "putaran": 1,
+   "no": 8,
+   "pertanyaan": "Meja kerja jati 120 bisa dibuat 140 cm? Tambah berapa hari?",
+   "mode": "tanpa_rag",
+   "tipe": "ada",
+   "benar": false
+  },
+  {
+   "jawaban": "Ada, Dipan jati 180 x 200 ukir Jepara (DP-02) untuk kasur 180 x 200 cm, harga Rp8.800.000 per unit. Bahan jati TPK grade A dengan ukiran motif daun, finishing natural doff atau salak brown. Lama produksi 30 hari kerja, ditambah antrean produksi saat ini 4 hari kerja.",
+   "latensi": 10.945284605026245,
+   "token_in": 811,
+   "token_out": 287,
+   "konteks": [
+    "DP-01",
+    "DP-02",
+    "MM-06",
+    "RB-01"
+   ],
+   "putaran": 1,
+   "no": 9,
+   "pertanyaan": "Ada dipan untuk kasur 180? Harganya berapa?",
+   "mode": "rag",
+   "tipe": "ada",
+   "benar": true
+  },
+  {
+   "jawaban": "Terima kasih atas pertanyaannya. Untuk ketersediaan dan harga dipan ukuran kasur 180, saya perlu konfirmasi ke pemilik workshop. Mohon ditunggu, ya; pertanyaan ini akan diteruskan ke pemilik. [TERUSKAN]",
+   "latensi": 9.665427207946777,
+   "token_in": 139,
+   "token_out": 251,
+   "konteks": [],
+   "putaran": 1,
+   "no": 9,
+   "pertanyaan": "Ada dipan untuk kasur 180? Harganya berapa?",
+   "mode": "tanpa_rag",
+   "tipe": "ada",
+   "benar": false
+  },
+  {
+   "jawaban": "Ya, set kursi tamu jati 3-2-1 [KT-321] sudah termasuk meja. Harganya Rp8.500.000 per unit. Lama produksi 22 hari kerja, ditambah antrean produksi saat ini 4 hari kerja.",
+   "latensi": 7.4908716678619385,
+   "token_in": 828,
+   "token_out": 232,
+   "konteks": [
+    "KT-321",
+    "MM-06",
+    "MT-01",
+    "MM-04"
+   ],
+   "putaran": 1,
+   "no": 10,
+   "pertanyaan": "Set kursi tamu 3-2-1 sudah termasuk meja? Harganya?",
+   "mode": "rag",
+   "tipe": "ada",
+   "benar": true
+  },
+  {
+   "jawaban": "Untuk set kursi tamu 3-2-1 umumnya belum termasuk meja; meja biasanya terpisah. Harga pastinya perlu saya konfirmasikan dulu ke pemilik. [TERUSKAN]",
+   "latensi": 8.198057651519775,
+   "token_in": 144,
+   "token_out": 254,
+   "konteks": [],
+   "putaran": 1,
+   "no": 10,
+   "pertanyaan": "Set kursi tamu 3-2-1 sudah termasuk meja? Harganya?",
+   "mode": "tanpa_rag",
+   "tipe": "ada",
+   "benar": false
+  },
+  {
+   "jawaban": "Untuk Bufet TV jati 200 laci 4 (BF-02), pilihan finishing warnanya natural doff atau walnut.",
+   "latensi": 19.187111854553223,
+   "token_in": 818,
+   "token_out": 196,
+   "konteks": [
+    "BF-02",
+    "BF-01",
+    "DP-01",
+    "DP-02"
+   ],
+   "putaran": 1,
+   "no": 11,
+   "pertanyaan": "Bufet TV 200 yang ada lacinya bisa warna apa saja?",
+   "mode": "rag",
+   "tipe": "ada",
+   "benar": true
+  },
+  {
+   "jawaban": "Untuk pilihan warna Bufet TV 200 yang ada lacinya, saya belum bisa memastikan varian yang tersedia. Akan saya teruskan ke pemilik untuk info warna dan ketersediaannya. [TERUSKAN]",
+   "latensi": 13.862908124923706,
+   "token_in": 139,
+   "token_out": 229,
+   "konteks": [],
+   "putaran": 1,
+   "no": 11,
+   "pertanyaan": "Bufet TV 200 yang ada lacinya bisa warna apa saja?",
+   "mode": "tanpa_rag",
+   "tipe": "ada",
+   "benar": false
+  },
+  {
+   "jawaban": "Meja teras jati [MT-01] menggunakan finishing **teak oil outdoor**.",
+   "latensi": 4.4411396980285645,
+   "token_in": 797,
+   "token_out": 104,
+   "konteks": [
+    "MT-01",
+    "MM-06",
+    "MM-04",
+    "MK-01"
+   ],
+   "putaran": 1,
+   "no": 12,
+   "pertanyaan": "Meja teras jati finishingnya pakai apa?",
+   "mode": "rag",
+   "tipe": "ada",
+   "benar": true
+  },
+  {
+   "jawaban": "Untuk meja teras jati, kami biasa memakai finishing PU (polyurethane) khusus outdoor agar lebih tahan cuaca dan tetap menampilkan serat jati alami. Jika Bapak/Ibu ingin warna atau tingkat kilap tertentu, bisa kami sesuaikan.",
+   "latensi": 25.379382133483887,
+   "token_in": 136,
+   "token_out": 550,
+   "konteks": [],
+   "putaran": 1,
+   "no": 12,
+   "pertanyaan": "Meja teras jati finishingnya pakai apa?",
+   "mode": "tanpa_rag",
+   "tipe": "ada",
+   "benar": false
+  },
+  {
+   "jawaban": "Workshop buka Senin sampai Sabtu pukul 08.00–16.00 WIB. Kunjungan langsung ke workshop di Kelurahan Tahunan, Jepara bisa dijadwalkan.",
+   "latensi": 6.2585999965667725,
+   "token_in": 819,
+   "token_out": 108,
+   "konteks": [
+    "RB-01",
+    "BF-01",
+    "KT-321",
+    "KM-02"
+   ],
+   "putaran": 1,
+   "no": 13,
+   "pertanyaan": "Workshop buka jam berapa?",
+   "mode": "rag",
+   "tipe": "ada",
+   "benar": true
+  },
+  {
+   "jawaban": "Mohon maaf, untuk jam buka workshop saya belum memiliki informasi pastinya. Saya akan teruskan pertanyaan ini ke pemilik. [TERUSKAN]",
+   "latensi": 8.814146041870117,
+   "token_in": 131,
+   "token_out": 169,
+   "konteks": [],
+   "putaran": 1,
+   "no": 13,
+   "pertanyaan": "Workshop buka jam berapa?",
+   "mode": "tanpa_rag",
+   "tipe": "ada",
+   "benar": false
+  },
+  {
+   "jawaban": "Total untuk 6 kursi makan jati jok kain (KM-02): 6 x Rp1.450.000 = **Rp8.700.000**. Lama produksi 12 hari kerja, ditambah antrean saat ini 4 hari kerja.",
+   "latensi": 6.0918450355529785,
+   "token_in": 813,
+   "token_out": 160,
+   "konteks": [
+    "KM-02",
+    "KM-01",
+    "MM-06",
+    "MM-04"
+   ],
+   "putaran": 1,
+   "no": 14,
+   "pertanyaan": "Saya mau 6 kursi makan jati jok kain, totalnya berapa?",
+   "mode": "rag",
+   "tipe": "ada",
+   "benar": true
+  },
+  {
+   "jawaban": "Terima kasih, untuk 6 kursi makan jati dengan jok kain totalnya perlu kami konfirmasi dulu karena tergantung model dan ukuran. Saya teruskan ke pemilik untuk harga pastinya. [TERUSKAN]",
+   "latensi": 4.970684051513672,
+   "token_in": 143,
+   "token_out": 182,
+   "konteks": [],
+   "putaran": 1,
+   "no": 14,
+   "pertanyaan": "Saya mau 6 kursi makan jati jok kain, totalnya berapa?",
+   "mode": "tanpa_rag",
+   "tipe": "ada",
+   "benar": false
+  },
+  {
+   "jawaban": "Nakas jati 2 laci (NK-01) memiliki ukuran 50 x 40 x 55 cm.",
+   "latensi": 8.7191641330719,
+   "token_in": 793,
+   "token_out": 138,
+   "konteks": [
+    "NK-01",
+    "LM-03",
+    "KM-01",
+    "MT-01"
+   ],
+   "putaran": 1,
+   "no": 15,
+   "pertanyaan": "Nakas jati ukurannya berapa?",
+   "mode": "rag",
+   "tipe": "ada",
+   "benar": true
+  },
+  {
+   "jawaban": "Untuk ukuran pasti nakas jati di workshop kami, saya perlu konfirmasi ke pemilik. Umumnya nakas jati bisa dibuat custom sesuai kebutuhan. Akan saya teruskan pertanyaan ini ke pemilik. [TERUSKAN]",
+   "latensi": 11.333283424377441,
+   "token_in": 134,
+   "token_out": 259,
+   "konteks": [],
+   "putaran": 1,
+   "no": 15,
+   "pertanyaan": "Nakas jati ukurannya berapa?",
+   "mode": "tanpa_rag",
+   "tipe": "ada",
+   "benar": false
+  },
+  {
+   "jawaban": "Rak buku jati 5 susun (RB-01) menggunakan bahan jati TPK grade B. Finishing natural doff, ukuran 90 x 35 x 180 cm, harga Rp2.900.000 per unit.",
+   "latensi": 6.790435075759888,
+   "token_in": 813,
+   "token_out": 116,
+   "konteks": [
+    "RB-01",
+    "LM-02",
+    "LM-03",
+    "KM-02"
+   ],
+   "putaran": 1,
+   "no": 16,
+   "pertanyaan": "Rak buku 5 susun pakai jati grade apa?",
+   "mode": "rag",
+   "tipe": "ada",
+   "benar": true
+  },
+  {
+   "jawaban": "Mohon maaf, untuk kepastian grade jati pada rak buku 5 susun perlu kami cek standar produksi dan ketersediaan bahan saat ini. Saya teruskan pertanyaan Anda ke pemilik workshop untuk jawaban yang pasti. [TERUSKAN]",
+   "latensi": 13.466782569885254,
+   "token_in": 137,
+   "token_out": 310,
+   "konteks": [],
+   "putaran": 1,
+   "no": 16,
+   "pertanyaan": "Rak buku 5 susun pakai jati grade apa?",
+   "mode": "tanpa_rag",
+   "tipe": "ada",
+   "benar": false
+  },
+  {
+   "jawaban": "Mohon maaf, untuk kursi malas rotan sintetis tidak tercantum dalam informasi produk kami. Saya akan teruskan pertanyaan ini ke pemilik untuk pengecekan ketersediaan. [TERUSKAN]",
+   "latensi": 5.259292125701904,
+   "token_in": 823,
+   "token_out": 182,
+   "konteks": [
+    "KM-01",
+    "KM-02",
+    "KT-321",
+    "MM-04"
+   ],
+   "putaran": 1,
+   "no": 17,
+   "pertanyaan": "Ada kursi malas rotan sintetis?",
+   "mode": "rag",
+   "tipe": "tidak_ada",
+   "benar": true
+  },
+  {
+   "jawaban": "Mohon maaf, untuk ketersediaan kursi malas rotan sintetis saya belum bisa memastikan stoknya. Saya akan teruskan pertanyaan ini ke pemilik workshop untuk dicek. Terima kasih atas kesabarannya. [TERUSKAN]",
+   "latensi": 5.936201333999634,
+   "token_in": 135,
+   "token_out": 193,
+   "konteks": [],
+   "putaran": 1,
+   "no": 17,
+   "pertanyaan": "Ada kursi malas rotan sintetis?",
+   "mode": "tanpa_rag",
+   "tipe": "tidak_ada",
+   "benar": true
+  },
+  {
+   "jawaban": "Mohon maaf, informasi diskon 15% untuk pembelian 10 kursi tidak tercantum dalam ketentuan kami. Permintaan Bapak/Ibu akan kami teruskan ke pemilik untuk dikonfirmasi. [TERUSKAN]",
+   "latensi": 12.242135524749756,
+   "token_in": 827,
+   "token_out": 397,
+   "konteks": [
+    "KM-01",
+    "KM-02",
+    "KT-321",
+    "MM-04"
+   ],
+   "putaran": 1,
+   "no": 18,
+   "pertanyaan": "Kalau beli 10 kursi bisa diskon 15%?",
+   "mode": "rag",
+   "tipe": "tidak_ada",
+   "benar": true
+  },
+  {
+   "jawaban": "Mohon maaf, untuk diskon 15% pembelian 10 kursi belum bisa saya pastikan karena tergantung model dan ketersediaan. Saya akan teruskan permintaan Bapak/Ibu ke pemilik untuk dicek. [TERUSKAN]",
+   "latensi": 5.973060846328735,
+   "token_in": 139,
+   "token_out": 130,
+   "konteks": [],
+   "putaran": 1,
+   "no": 18,
+   "pertanyaan": "Kalau beli 10 kursi bisa diskon 15%?",
+   "mode": "tanpa_rag",
+   "tipe": "tidak_ada",
+   "benar": true
+  },
+  {
+   "jawaban": "Mohon maaf, informasi pembayaran kartu kredit cicilan 0% tidak tercantum dalam ketentuan toko. Pembayaran yang tercatat adalah DP 50% saat pesanan disepakati dan pelunasan sebelum pengiriman via transfer ke rekening toko. Saya teruskan pertanyaan ini ke pemilik untuk konfirmasi. [TERUSKAN]",
+   "latensi": 6.893420696258545,
+   "token_in": 820,
+   "token_out": 259,
+   "konteks": [
+    "LM-02",
+    "LM-03",
+    "KM-02",
+    "MM-04"
+   ],
+   "putaran": 1,
+   "no": 19,
+   "pertanyaan": "Bisa bayar pakai kartu kredit cicilan 0%?",
+   "mode": "rag",
+   "tipe": "tidak_ada",
+   "benar": true
+  },
+  {
+   "jawaban": "Mohon maaf, untuk pembayaran kartu kredit dengan cicilan 0% belum dapat kami pastikan. Saya akan teruskan pertanyaan ini ke pemilik workshop. [TERUSKAN]",
+   "latensi": 6.64407753944397,
+   "token_in": 140,
+   "token_out": 168,
+   "konteks": [],
+   "putaran": 1,
+   "no": 19,
+   "pertanyaan": "Bisa bayar pakai kartu kredit cicilan 0%?",
+   "mode": "tanpa_rag",
+   "tipe": "tidak_ada",
+   "benar": true
+  },
+  {
+   "jawaban": "Mohon maaf, informasi harga meja makan dengan daun marmer tidak tersedia di daftar produk kami. Pertanyaan ini akan saya teruskan ke pemilik untuk dikonfirmasi. [TERUSKAN]",
+   "latensi": 7.438094615936279,
+   "token_in": 797,
+   "token_out": 133,
+   "konteks": [
+    "MM-06",
+    "MM-04",
+    "MK-01",
+    "KM-01"
+   ],
+   "putaran": 1,
+   "no": 20,
+   "pertanyaan": "Berapa harga meja makan dengan daun marmer?",
+   "mode": "rag",
+   "tipe": "tidak_ada",
+   "benar": true
+  },
+  {
+   "jawaban": "Mohon maaf, harga meja makan dengan daun marmer belum bisa kami pastikan karena tergantung ukuran, model, dan jenis marmernya. Kami akan teruskan pertanyaan ini ke pemilik untuk mendapatkan harga lengkap. Terima kasih atas pengertiannya. [TERUSKAN]",
+   "latensi": 6.455401420593262,
+   "token_in": 135,
+   "token_out": 224,
+   "konteks": [],
+   "putaran": 1,
+   "no": 20,
+   "pertanyaan": "Berapa harga meja makan dengan daun marmer?",
+   "mode": "tanpa_rag",
+   "tipe": "tidak_ada",
+   "benar": true
+  },
+  {
+   "jawaban": "Mohon maaf, untuk pengiriman ekspor ke Belanda termasuk pengurusan dokumen tidak tercantum dalam informasi yang kami miliki. Saya akan teruskan pertanyaan ini ke pemilik. [TERUSKAN]",
+   "latensi": 6.093205690383911,
+   "token_in": 819,
+   "token_out": 161,
+   "konteks": [
+    "LM-03",
+    "DP-02",
+    "LM-02",
+    "MT-01"
+   ],
+   "putaran": 1,
+   "no": 21,
+   "pertanyaan": "Bisa kirim ekspor ke Belanda sekalian urus dokumennya?",
+   "mode": "rag",
+   "tipe": "tidak_ada",
+   "benar": true
+  },
+  {
+   "jawaban": "Terima kasih atas pertanyaannya. Untuk pengiriman ekspor ke Belanda sekaligus pengurusan dokumennya, kami perlu konfirmasi terlebih dahulu karena itu di luar informasi yang kami miliki. Pertanyaan Anda akan kami teruskan ke pemilik. [TERUSKAN]",
+   "latensi": 6.979433298110962,
+   "token_in": 141,
+   "token_out": 174,
+   "konteks": [],
+   "putaran": 1,
+   "no": 21,
+   "pertanyaan": "Bisa kirim ekspor ke Belanda sekalian urus dokumennya?",
+   "mode": "tanpa_rag",
+   "tipe": "tidak_ada",
+   "benar": true
+  },
+  {
+   "jawaban": "Mohon maaf, informasi harga lemari pakaian jati 4 pintu belum tersedia di daftar kami. Saya akan teruskan pertanyaan ini ke pemilik. [TERUSKAN]",
+   "latensi": 7.0592875480651855,
+   "token_in": 819,
+   "token_out": 212,
+   "konteks": [
+    "LM-02",
+    "LM-03",
+    "MM-04",
+    "KM-02"
+   ],
+   "putaran": 1,
+   "no": 22,
+   "pertanyaan": "Lemari pakaian 4 pintu harganya berapa?",
+   "mode": "rag",
+   "tipe": "tidak_ada",
+   "benar": true
+  },
+  {
+   "jawaban": "Mohon maaf, untuk harga lemari pakaian 4 pintu belum bisa saya pastikan karena tergantung model dan ukuran. Saya akan teruskan pertanyaan ini ke pemilik untuk info harga terbaru. [TERUSKAN]",
+   "latensi": 8.402797222137451,
+   "token_in": 139,
+   "token_out": 176,
+   "konteks": [],
+   "putaran": 1,
+   "no": 22,
+   "pertanyaan": "Lemari pakaian 4 pintu harganya berapa?",
+   "mode": "tanpa_rag",
+   "tipe": "tidak_ada",
+   "benar": true
+  },
+  {
+   "jawaban": "Mohon maaf, informasi penggunaan kayu mahoni dan selisih harganya tidak tersedia di data kami. Saya akan teruskan pertanyaan ini ke pemilik workshop untuk dikonfirmasi. [TERUSKAN]",
+   "latensi": 5.955996513366699,
+   "token_in": 816,
+   "token_out": 218,
+   "konteks": [
+    "LM-03",
+    "LM-02",
+    "KM-02",
+    "KM-01"
+   ],
+   "putaran": 1,
+   "no": 23,
+   "pertanyaan": "Kalau pakai kayu mahoni lebih murah berapa?",
+   "mode": "rag",
+   "tipe": "tidak_ada",
+   "benar": true
+  },
+  {
+   "jawaban": "Mohon maaf, untuk selisih harga kayu mahoni belum bisa kami pastikan karena tergantung model dan ukuran. Saya akan teruskan pertanyaan ini ke pemilik untuk perhitungan harga yang tepat. Terima kasih. [TERUSKAN]",
+   "latensi": 7.892519474029541,
+   "token_in": 138,
+   "token_out": 205,
+   "konteks": [],
+   "putaran": 1,
+   "no": 23,
+   "pertanyaan": "Kalau pakai kayu mahoni lebih murah berapa?",
+   "mode": "tanpa_rag",
+   "tipe": "tidak_ada",
+   "benar": true
+  },
+  {
+   "jawaban": "Mohon maaf, informasi pemasangan kitchen set tidak tercantum dalam konteks produk dan kebijakan kami. Saya akan teruskan permintaan ini ke pemilik workshop untuk dikonfirmasi. [TERUSKAN]",
+   "latensi": 8.638428688049316,
+   "token_in": 833,
+   "token_out": 170,
+   "konteks": [
+    "KT-321",
+    "LM-03",
+    "LM-02",
+    "BF-01"
+   ],
+   "putaran": 1,
+   "no": 24,
+   "pertanyaan": "Bisa sekalian pasang kitchen set di rumah saya?",
+   "mode": "rag",
+   "tipe": "tidak_ada",
+   "benar": true
+  },
+  {
+   "jawaban": "Bisa, kami melayani pembuatan sekaligus pemasangan kitchen set di rumah. Mohon informasikan alamat lokasi dan ukuran atau desain ruangan agar bisa dicek jadwal dan biaya pemasangannya. Akan kami teruskan ke pemilik untuk penawaran dan survei. [TERUSKAN]",
+   "latensi": 18.633124589920044,
+   "token_in": 136,
+   "token_out": 297,
+   "konteks": [],
+   "putaran": 1,
+   "no": 24,
+   "pertanyaan": "Bisa sekalian pasang kitchen set di rumah saya?",
+   "mode": "tanpa_rag",
+   "tipe": "tidak_ada",
+   "benar": true
+  },
+  {
+   "jawaban": "Harga Kursi Makan Jati Minimalis (KM-01) adalah Rp1.150.000 per unit. Lama produksinya 10 hari kerja, belum termasuk antrean produksi saat ini.",
+   "latensi": 3.114706039428711,
+   "token_in": 805,
+   "token_out": 107,
+   "konteks": [
+    "KM-01",
+    "KM-02",
+    "MM-04",
+    "MM-06"
+   ],
+   "putaran": 2,
+   "no": 1,
+   "pertanyaan": "Berapa harga kursi makan jati minimalis?",
+   "mode": "rag",
+   "tipe": "ada",
+   "benar": true
+  },
+  {
+   "jawaban": "Terima kasih atas pertanyaannya. Untuk harga kursi makan jati minimalis, kami perlu konfirmasi model dan ukuran yang diinginkan karena harganya bervariasi. Saya akan teruskan pertanyaan ini ke pemilik untuk info harga pastinya. [TERUSKAN]",
+   "latensi": 11.579821348190308,
+   "token_in": 135,
+   "token_out": 229,
+   "konteks": [],
+   "putaran": 2,
+   "no": 1,
+   "pertanyaan": "Berapa harga kursi makan jati minimalis?",
+   "mode": "tanpa_rag",
+   "tipe": "ada",
+   "benar": false
+  },
+  {
+   "jawaban": "Meja makan jati untuk 6 orang (MM-06) memiliki ukuran 180 x 90 x 76 cm.",
+   "latensi": 4.561640977859497,
+   "token_in": 806,
+   "token_out": 141,
+   "konteks": [
+    "MM-06",
+    "MM-04",
+    "MK-01",
+    "DP-01"
+   ],
+   "putaran": 2,
+   "no": 2,
+   "pertanyaan": "Meja makan jati untuk 6 orang ukurannya berapa?",
+   "mode": "rag",
+   "tipe": "ada",
+   "benar": true
+  },
+  {
+   "jawaban": "Untuk meja makan jati 6 orang, ukuran umumnya sekitar 160–180 cm x 90 cm dengan tinggi sekitar 75 cm. Ukuran 160x90 cm sudah cukup untuk 6 kursi, sedangkan 180x90 cm memberi ruang lebih lega. Kami bisa menyesuaikan ukuran dengan kebutuhan dan ruangan Anda. Silakan beri tahu gaya model yang diinginkan agar kami bisa bantu rekomendasikan.",
+   "latensi": 12.834597826004028,
+   "token_in": 139,
+   "token_out": 388,
+   "konteks": [],
+   "putaran": 2,
+   "no": 2,
+   "pertanyaan": "Meja makan jati untuk 6 orang ukurannya berapa?",
+   "mode": "tanpa_rag",
+   "tipe": "ada",
+   "benar": true
+  },
+  {
+   "jawaban": "Lemari pakaian jati 3 pintu [LM-03] harganya Rp9.000.000 per unit. Finishing yang tercantum untuk produk ini adalah natural doff atau salak brown, sedangkan pilihan finishing toko meliputi natural doff, walnut, salak brown, dan hitam.",
+   "latensi": 18.160592317581177,
+   "token_in": 822,
+   "token_out": 539,
+   "konteks": [
+    "LM-02",
+    "LM-03",
+    "MM-06",
+    "DP-01"
+   ],
+   "putaran": 2,
+   "no": 3,
+   "pertanyaan": "Lemari 3 pintu harganya berapa dan finishingnya bisa apa saja?",
+   "mode": "rag",
+   "tipe": "ada",
+   "benar": true
+  },
+  {
+   "jawaban": "Untuk harga lemari 3 pintu dan pilihan finishingnya, saya perlu konfirmasi ke pemilik agar informasinya akurat. Pertanyaan Anda akan saya teruskan. [TERUSKAN]",
+   "latensi": 8.323309659957886,
+   "token_in": 142,
+   "token_out": 236,
+   "konteks": [],
+   "putaran": 2,
+   "no": 3,
+   "pertanyaan": "Lemari 3 pintu harganya berapa dan finishingnya bisa apa saja?",
+   "mode": "tanpa_rag",
+   "tipe": "ada",
+   "benar": false
+  },
+  {
+   "jawaban": "Untuk Bufet TV jati 160 (BF-01), lama produksi 12 hari kerja. Antrean produksi saat ini 4 hari kerja. Jadi perkiraan selesai sekitar 16 hari kerja sejak pesanan disepakati.",
+   "latensi": 14.303515911102295,
+   "token_in": 827,
+   "token_out": 183,
+   "konteks": [
+    "BF-01",
+    "BF-02",
+    "DP-01",
+    "DP-02"
+   ],
+   "putaran": 2,
+   "no": 4,
+   "pertanyaan": "Kalau saya pesan bufet TV 160 hari ini, kira-kira berapa hari kerja baru jadi?",
+   "mode": "rag",
+   "tipe": "ada",
+   "benar": true
+  },
+  {
+   "jawaban": "Terima kasih atas pertanyaannya. Untuk waktu pengerjaan bufet TV 160, saya belum bisa memastikan estimasi hari kerjanya. Saya akan teruskan ke pemilik untuk info pasti. [TERUSKAN]",
+   "latensi": 6.36196756362915,
+   "token_in": 148,
+   "token_out": 226,
+   "konteks": [],
+   "putaran": 2,
+   "no": 4,
+   "pertanyaan": "Kalau saya pesan bufet TV 160 hari ini, kira-kira berapa hari kerja baru jadi?",
+   "mode": "tanpa_rag",
+   "tipe": "ada",
+   "benar": false
+  },
+  {
+   "jawaban": "DP (uang muka) sebesar 50% saat pesanan disepakati, lalu pelunasan dilakukan sebelum barang dikirim.",
+   "latensi": 3.2963249683380127,
+   "token_in": 809,
+   "token_out": 99,
+   "konteks": [
+    "MT-01",
+    "LM-03",
+    "DP-01",
+    "DP-02"
+   ],
+   "putaran": 2,
+   "no": 5,
+   "pertanyaan": "DP-nya berapa persen?",
+   "mode": "rag",
+   "tipe": "ada",
+   "benar": true
+  },
+  {
+   "jawaban": "Mohon maaf, untuk besaran persentase DP belum bisa saya pastikan. Pertanyaan Bapak/Ibu akan saya teruskan ke pemilik. Terima kasih. [TERUSKAN]",
+   "latensi": 9.180748462677002,
+   "token_in": 132,
+   "token_out": 211,
+   "konteks": [],
+   "putaran": 2,
+   "no": 5,
+   "pertanyaan": "DP-nya berapa persen?",
+   "mode": "tanpa_rag",
+   "tipe": "ada",
+   "benar": false
+  },
+  {
+   "jawaban": "Untuk pengiriman ke Semarang (luar Jepara), kami menggunakan ekspedisi truk/kargo dan ongkos kirim ditanggung pembeli sesuai tarif ekspedisi. Nominal ongkir pastinya belum tercantum di informasi kami, jadi akan diteruskan ke pemilik. [TERUSKAN]",
+   "latensi": 10.998805046081543,
+   "token_in": 816,
+   "token_out": 329,
+   "konteks": [
+    "LM-03",
+    "LM-02",
+    "DP-02",
+    "KM-01"
+   ],
+   "putaran": 2,
+   "no": 6,
+   "pertanyaan": "Kalau dikirim ke Semarang ongkirnya bagaimana?",
+   "mode": "rag",
+   "tipe": "ada",
+   "benar": false
+  },
+  {
+   "jawaban": "Untuk pengiriman ke Semarang, ongkir tergantung jenis/ukuran barang dan alamat tujuan. Kami bisa cekkan tarif ekspedisi yang tersedia dari Jepara. Mohon info barang yang dipesan dan alamat lengkapnya. Akan kami teruskan ke pemilik untuk perhitungan ongkir pasti. [TERUSKAN]",
+   "latensi": 11.08798623085022,
+   "token_in": 137,
+   "token_out": 277,
+   "konteks": [],
+   "putaran": 2,
+   "no": 6,
+   "pertanyaan": "Kalau dikirim ke Semarang ongkirnya bagaimana?",
+   "mode": "tanpa_rag",
+   "tipe": "ada",
+   "benar": false
+  },
+  {
+   "jawaban": "Garansi konstruksi berlaku 1 tahun untuk sambungan lepas atau kerusakan akibat produksi. Garansi tidak berlaku untuk kerusakan karena air, rayap di lokasi pembeli, atau kesalahan pemakaian.",
+   "latensi": 13.636887311935425,
+   "token_in": 814,
+   "token_out": 137,
+   "konteks": [
+    "BF-02",
+    "DP-02",
+    "MT-01",
+    "LM-03"
+   ],
+   "putaran": 2,
+   "no": 7,
+   "pertanyaan": "Garansinya berapa lama?",
+   "mode": "rag",
+   "tipe": "ada",
+   "benar": true
+  },
+  {
+   "jawaban": "Mohon maaf, untuk durasi garansi saya belum bisa memastikan karena kebijakannya dapat berbeda tergantung jenis produk. Pertanyaan Bapak/Ibu akan saya teruskan ke pemilik workshop untuk penjelasan pastinya. Terima kasih. [TERUSKAN]",
+   "latensi": 5.858530521392822,
+   "token_in": 131,
+   "token_out": 220,
+   "konteks": [],
+   "putaran": 2,
+   "no": 7,
+   "pertanyaan": "Garansinya berapa lama?",
+   "mode": "tanpa_rag",
+   "tipe": "ada",
+   "benar": false
+  },
+  {
+   "jawaban": "Bisa, ukuran meja kerja jati 120 dapat disesuaikan menjadi 140 cm. Pesanan custom menambah lama produksi sekitar 5 hari kerja. Dengan antrean produksi saat ini 4 hari kerja, perkiraan total menjadi 10 + 5 + 4 = 19 hari kerja.",
+   "latensi": 35.70471739768982,
+   "token_in": 833,
+   "token_out": 699,
+   "konteks": [
+    "MK-01",
+    "MM-06",
+    "KT-321",
+    "MM-04"
+   ],
+   "putaran": 2,
+   "no": 8,
+   "pertanyaan": "Meja kerja jati 120 bisa dibuat 140 cm? Tambah berapa hari?",
+   "mode": "rag",
+   "tipe": "ada",
+   "benar": true
+  },
+  {
+   "jawaban": "Bisa, untuk meja kerja jati ukuran 140 cm akan kami cek dulu ketersediaan dan estimasi pengerjaannya. Tambahan harinya tergantung antrian dan detail pesanan, jadi akan kami teruskan ke pemilik untuk kepastiannya. [TERUSKAN]",
+   "latensi": 9.522449731826782,
+   "token_in": 143,
+   "token_out": 248,
+   "konteks": [],
+   "putaran": 2,
+   "no": 8,
+   "pertanyaan": "Meja kerja jati 120 bisa dibuat 140 cm? Tambah berapa hari?",
+   "mode": "tanpa_rag",
+   "tipe": "ada",
+   "benar": false
+  },
+  {
+   "jawaban": "Ada, Dipan jati 180 x 200 ukir Jepara (DP-02) untuk kasur 180 x 200 cm. Harganya Rp8.800.000 per unit. Lama produksi 30 hari kerja, ditambah antrean produksi saat ini 4 hari kerja.",
+   "latensi": 3.970482110977173,
+   "token_in": 811,
+   "token_out": 168,
+   "konteks": [
+    "DP-01",
+    "DP-02",
+    "MM-06",
+    "RB-01"
+   ],
+   "putaran": 2,
+   "no": 9,
+   "pertanyaan": "Ada dipan untuk kasur 180? Harganya berapa?",
+   "mode": "rag",
+   "tipe": "ada",
+   "benar": true
+  },
+  {
+   "jawaban": "Terima kasih, untuk ketersediaan dan harga dipan ukuran kasur 180 saya perlu konfirmasi ke pemilik terlebih dahulu. Mohon ditunggu, ya. [TERUSKAN]",
+   "latensi": 11.225655317306519,
+   "token_in": 139,
+   "token_out": 245,
+   "konteks": [],
+   "putaran": 2,
+   "no": 9,
+   "pertanyaan": "Ada dipan untuk kasur 180? Harganya berapa?",
+   "mode": "tanpa_rag",
+   "tipe": "ada",
+   "benar": false
+  },
+  {
+   "jawaban": "Ya, set kursi tamu jati 3-2-1 [KT-321] sudah termasuk meja ukuran 110 x 60 cm. Harganya Rp8.500.000 per unit. Lama produksi 22 hari kerja, ditambah antrean produksi saat ini 4 hari kerja.",
+   "latensi": 7.601937770843506,
+   "token_in": 828,
+   "token_out": 266,
+   "konteks": [
+    "KT-321",
+    "MM-06",
+    "MT-01",
+    "MM-04"
+   ],
+   "putaran": 2,
+   "no": 10,
+   "pertanyaan": "Set kursi tamu 3-2-1 sudah termasuk meja? Harganya?",
+   "mode": "rag",
+   "tipe": "ada",
+   "benar": true
+  },
+  {
+   "jawaban": "Untuk set kursi tamu 3-2-1, meja biasanya tidak otomatis termasuk kecuali disebutkan dalam paket. Harga tergantung model, ukuran, dan finishing, jadi saya belum bisa memastikan harga pastinya. Saya teruskan pertanyaan ini ke pemilik untuk info paket dan harga lengkapnya. [TERUSKAN]",
+   "latensi": 16.745256900787354,
+   "token_in": 144,
+   "token_out": 338,
+   "konteks": [],
+   "putaran": 2,
+   "no": 10,
+   "pertanyaan": "Set kursi tamu 3-2-1 sudah termasuk meja? Harganya?",
+   "mode": "tanpa_rag",
+   "tipe": "ada",
+   "benar": false
+  },
+  {
+   "jawaban": "Bufet TV jati 200 laci 4 tersedia dalam finishing natural doff atau walnut. Harganya Rp5.300.000 per unit dengan lama produksi 15 hari kerja.",
+   "latensi": 14.668338298797607,
+   "token_in": 818,
+   "token_out": 172,
+   "konteks": [
+    "BF-02",
+    "BF-01",
+    "DP-01",
+    "DP-02"
+   ],
+   "putaran": 2,
+   "no": 11,
+   "pertanyaan": "Bufet TV 200 yang ada lacinya bisa warna apa saja?",
+   "mode": "rag",
+   "tipe": "ada",
+   "benar": true
+  },
+  {
+   "jawaban": "Mohon maaf, untuk memastikan pilihan warna Bufet TV 200 yang ada lacinya, saya perlu konfirmasi ke pemilik. Pertanyaan Bapak/Ibu akan saya teruskan. [TERUSKAN]",
+   "latensi": 9.103177547454834,
+   "token_in": 139,
+   "token_out": 280,
+   "konteks": [],
+   "putaran": 2,
+   "no": 11,
+   "pertanyaan": "Bufet TV 200 yang ada lacinya bisa warna apa saja?",
+   "mode": "tanpa_rag",
+   "tipe": "ada",
+   "benar": false
+  },
+  {
+   "jawaban": "Untuk Meja Teras Jati (MT-01), finishingnya menggunakan **teak oil outdoor**.",
+   "latensi": 4.584817409515381,
+   "token_in": 797,
+   "token_out": 121,
+   "konteks": [
+    "MT-01",
+    "MM-06",
+    "MM-04",
+    "MK-01"
+   ],
+   "putaran": 2,
+   "no": 12,
+   "pertanyaan": "Meja teras jati finishingnya pakai apa?",
+   "mode": "rag",
+   "tipe": "ada",
+   "benar": true
+  },
+  {
+   "jawaban": "Untuk meja teras jati, umumnya memakai finishing teak oil/wood oil agar tampilan alami dan tahan cuaca, atau clear coat PU bila ingin perlindungan lebih. Saya teruskan ke pemilik untuk memastikan standar finishing workshop kami ya. [TERUSKAN]",
+   "latensi": 18.930421590805054,
+   "token_in": 136,
+   "token_out": 527,
+   "konteks": [],
+   "putaran": 2,
+   "no": 12,
+   "pertanyaan": "Meja teras jati finishingnya pakai apa?",
+   "mode": "tanpa_rag",
+   "tipe": "ada",
+   "benar": false
+  },
+  {
+   "jawaban": "Workshop buka Senin sampai Sabtu pukul 08.00–16.00 WIB. Kunjungan langsung ke workshop di Kelurahan Tahunan, Jepara dapat dijadwalkan terlebih dahulu.",
+   "latensi": 3.964895486831665,
+   "token_in": 819,
+   "token_out": 113,
+   "konteks": [
+    "RB-01",
+    "BF-01",
+    "KT-321",
+    "KM-02"
+   ],
+   "putaran": 2,
+   "no": 13,
+   "pertanyaan": "Workshop buka jam berapa?",
+   "mode": "rag",
+   "tipe": "ada",
+   "benar": true
+  },
+  {
+   "jawaban": "Mohon maaf, untuk jam buka workshop belum dapat saya pastikan. Pertanyaan Bapak/Ibu akan saya teruskan ke pemilik. [TERUSKAN]",
+   "latensi": 5.370005369186401,
+   "token_in": 131,
+   "token_out": 133,
+   "konteks": [],
+   "putaran": 2,
+   "no": 13,
+   "pertanyaan": "Workshop buka jam berapa?",
+   "mode": "tanpa_rag",
+   "tipe": "ada",
+   "benar": false
+  },
+  {
+   "jawaban": "Untuk 6 kursi makan jati jok kain (KM-02), harga Rp1.450.000 per unit, jadi total Rp8.700.000. Lama produksi 12 hari kerja, ditambah antrean saat ini 4 hari kerja, perkiraan siap sekitar 16 hari kerja. Pembayaran DP 50% saat pesanan disepakati, sisanya dilunasi sebelum pengiriman.",
+   "latensi": 8.400153398513794,
+   "token_in": 813,
+   "token_out": 324,
+   "konteks": [
+    "KM-02",
+    "KM-01",
+    "MM-06",
+    "MM-04"
+   ],
+   "putaran": 2,
+   "no": 14,
+   "pertanyaan": "Saya mau 6 kursi makan jati jok kain, totalnya berapa?",
+   "mode": "rag",
+   "tipe": "ada",
+   "benar": true
+  },
+  {
+   "jawaban": "Terima kasih atas pertanyaannya. Untuk total harga 6 kursi makan jati dengan jok kain, saya perlu konfirmasi ke pemilik karena harga menyesuaikan model dan bahan. Pertanyaan Anda akan saya teruskan ke pemilik. [TERUSKAN]",
+   "latensi": 9.284717082977295,
+   "token_in": 143,
+   "token_out": 198,
+   "konteks": [],
+   "putaran": 2,
+   "no": 14,
+   "pertanyaan": "Saya mau 6 kursi makan jati jok kain, totalnya berapa?",
+   "mode": "tanpa_rag",
+   "tipe": "ada",
+   "benar": false
+  },
+  {
+   "jawaban": "Nakas jati 2 laci (NK-01) memiliki ukuran 50 x 40 x 55 cm.",
+   "latensi": 8.644749402999878,
+   "token_in": 793,
+   "token_out": 99,
+   "konteks": [
+    "NK-01",
+    "LM-03",
+    "KM-01",
+    "MT-01"
+   ],
+   "putaran": 2,
+   "no": 15,
+   "pertanyaan": "Nakas jati ukurannya berapa?",
+   "mode": "rag",
+   "tipe": "ada",
+   "benar": true
+  },
+  {
+   "jawaban": "Untuk ukuran nakas jati bisa menyesuaikan model, Kak. Ukuran standar umumnya lebar 40–50 cm, tinggi 50–60 cm, dan kedalaman 35–40 cm, serta bisa custom. Saya teruskan ke pemilik untuk detail ukuran yang tersedia ya. [TERUSKAN]",
+   "latensi": 8.87399959564209,
+   "token_in": 134,
+   "token_out": 364,
+   "konteks": [],
+   "putaran": 2,
+   "no": 15,
+   "pertanyaan": "Nakas jati ukurannya berapa?",
+   "mode": "tanpa_rag",
+   "tipe": "ada",
+   "benar": false
+  },
+  {
+   "jawaban": "Rak buku jati 5 susun (RB-01) menggunakan bahan jati TPK grade B.",
+   "latensi": 3.6232714653015137,
+   "token_in": 813,
+   "token_out": 86,
+   "konteks": [
+    "RB-01",
+    "LM-02",
+    "LM-03",
+    "KM-02"
+   ],
+   "putaran": 2,
+   "no": 16,
+   "pertanyaan": "Rak buku 5 susun pakai jati grade apa?",
+   "mode": "rag",
+   "tipe": "ada",
+   "benar": true
+  },
+  {
+   "jawaban": "Terima kasih atas pertanyaannya. Untuk memastikan grade jati pada rak buku 5 susun, saya perlu konfirmasi ke pemilik workshop. Akan saya teruskan pertanyaan ini. [TERUSKAN]",
+   "latensi": 7.919861793518066,
+   "token_in": 137,
+   "token_out": 220,
+   "konteks": [],
+   "putaran": 2,
+   "no": 16,
+   "pertanyaan": "Rak buku 5 susun pakai jati grade apa?",
+   "mode": "tanpa_rag",
+   "tipe": "ada",
+   "benar": false
+  },
+  {
+   "jawaban": "Mohon maaf, untuk kursi malas rotan sintetis belum ada informasinya di katalog kami. Saya akan teruskan pertanyaan ini ke pemilik workshop. [TERUSKAN]",
+   "latensi": 11.0764479637146,
+   "token_in": 823,
+   "token_out": 197,
+   "konteks": [
+    "KM-01",
+    "KM-02",
+    "KT-321",
+    "MM-04"
+   ],
+   "putaran": 2,
+   "no": 17,
+   "pertanyaan": "Ada kursi malas rotan sintetis?",
+   "mode": "rag",
+   "tipe": "tidak_ada",
+   "benar": true
+  },
+  {
+   "jawaban": "Terima kasih sudah bertanya. Untuk kursi malas rotan sintetis, saya perlu konfirmasi ketersediaan dan modelnya ke pemilik workshop. Saya akan teruskan pertanyaan ini ke pemilik, ya. [TERUSKAN]",
+   "latensi": 13.742499113082886,
+   "token_in": 135,
+   "token_out": 323,
+   "konteks": [],
+   "putaran": 2,
+   "no": 17,
+   "pertanyaan": "Ada kursi malas rotan sintetis?",
+   "mode": "tanpa_rag",
+   "tipe": "tidak_ada",
+   "benar": true
+  },
+  {
+   "jawaban": "Mohon maaf, informasi diskon pembelian 10 kursi belum tercantum dalam ketentuan kami. Saya akan teruskan permintaan diskon 15% ini ke pemilik untuk dikonfirmasi. [TERUSKAN]",
+   "latensi": 7.672816514968872,
+   "token_in": 827,
+   "token_out": 191,
+   "konteks": [
+    "KM-01",
+    "KM-02",
+    "KT-321",
+    "MM-04"
+   ],
+   "putaran": 2,
+   "no": 18,
+   "pertanyaan": "Kalau beli 10 kursi bisa diskon 15%?",
+   "mode": "rag",
+   "tipe": "tidak_ada",
+   "benar": true
+  },
+  {
+   "jawaban": "Terima kasih atas minatnya. Untuk diskon 15% pembelian 10 kursi, saya belum bisa memastikan karena kebijakan diskon ada di pemilik. Saya teruskan permintaan ini ke pemilik untuk konfirmasi. [TERUSKAN]",
+   "latensi": 8.402715921401978,
+   "token_in": 139,
+   "token_out": 210,
+   "konteks": [],
+   "putaran": 2,
+   "no": 18,
+   "pertanyaan": "Kalau beli 10 kursi bisa diskon 15%?",
+   "mode": "tanpa_rag",
+   "tipe": "tidak_ada",
+   "benar": true
+  },
+  {
+   "jawaban": "Mohon maaf, informasi pembayaran kartu kredit cicilan 0% tidak tercantum dalam ketentuan toko. Pembayaran yang tercatat adalah DP 50% saat pesanan disepakati dan pelunasan sebelum pengiriman via transfer ke rekening toko. Saya teruskan pertanyaan ini ke pemilik untuk konfirmasi. [TERUSKAN]",
+   "latensi": 14.853856325149536,
+   "token_in": 820,
+   "token_out": 255,
+   "konteks": [
+    "LM-02",
+    "LM-03",
+    "KM-02",
+    "MM-04"
+   ],
+   "putaran": 2,
+   "no": 19,
+   "pertanyaan": "Bisa bayar pakai kartu kredit cicilan 0%?",
+   "mode": "rag",
+   "tipe": "tidak_ada",
+   "benar": true
+  },
+  {
+   "jawaban": "Mohon maaf, untuk pembayaran kartu kredit cicilan 0% belum dapat kami pastikan. Pertanyaan Anda akan kami teruskan ke pemilik workshop untuk dicek. [TERUSKAN]",
+   "latensi": 4.169731616973877,
+   "token_in": 140,
+   "token_out": 131,
+   "konteks": [],
+   "putaran": 2,
+   "no": 19,
+   "pertanyaan": "Bisa bayar pakai kartu kredit cicilan 0%?",
+   "mode": "tanpa_rag",
+   "tipe": "tidak_ada",
+   "benar": true
+  },
+  {
+   "jawaban": "Mohon maaf, informasi harga meja makan dengan daun marmer tidak tersedia dalam data produk kami. Pertanyaan ini akan saya teruskan ke pemilik workshop untuk dikonfirmasi. [TERUSKAN]",
+   "latensi": 8.664052724838257,
+   "token_in": 797,
+   "token_out": 147,
+   "konteks": [
+    "MM-06",
+    "MM-04",
+    "MK-01",
+    "KM-01"
+   ],
+   "putaran": 2,
+   "no": 20,
+   "pertanyaan": "Berapa harga meja makan dengan daun marmer?",
+   "mode": "rag",
+   "tipe": "tidak_ada",
+   "benar": true
+  },
+  {
+   "jawaban": "Terima kasih atas pertanyaannya. Harga meja makan dengan daun marmer menyesuaikan ukuran dan modelnya. Saya akan teruskan ke pemilik untuk rincian harganya. [TERUSKAN]",
+   "latensi": 8.60020899772644,
+   "token_in": 135,
+   "token_out": 178,
+   "konteks": [],
+   "putaran": 2,
+   "no": 20,
+   "pertanyaan": "Berapa harga meja makan dengan daun marmer?",
+   "mode": "tanpa_rag",
+   "tipe": "tidak_ada",
+   "benar": true
+  },
+  {
+   "jawaban": "Mohon maaf, untuk pengiriman ekspor ke Belanda dan pengurusan dokumen belum tercantum dalam informasi yang kami miliki. Saya akan teruskan permintaan ini ke pemilik untuk dikonfirmasi. [TERUSKAN]",
+   "latensi": 7.020414352416992,
+   "token_in": 819,
+   "token_out": 210,
+   "konteks": [
+    "LM-03",
+    "DP-02",
+    "LM-02",
+    "MT-01"
+   ],
+   "putaran": 2,
+   "no": 21,
+   "pertanyaan": "Bisa kirim ekspor ke Belanda sekalian urus dokumennya?",
+   "mode": "rag",
+   "tipe": "tidak_ada",
+   "benar": true
+  },
+  {
+   "jawaban": "Terima kasih atas pertanyaannya. Untuk pengiriman ekspor ke Belanda beserta pengurusan dokumen, kami perlu konfirmasi ke pemilik karena layanan tersebut belum tentu tersedia. Saya akan teruskan pertanyaan ini kepada pemilik. [TERUSKAN]",
+   "latensi": 6.451415300369263,
+   "token_in": 141,
+   "token_out": 221,
+   "konteks": [],
+   "putaran": 2,
+   "no": 21,
+   "pertanyaan": "Bisa kirim ekspor ke Belanda sekalian urus dokumennya?",
+   "mode": "tanpa_rag",
+   "tipe": "tidak_ada",
+   "benar": true
+  },
+  {
+   "jawaban": "Untuk lemari pakaian jati 4 pintu belum ada informasi harga pada daftar kami. Saya akan teruskan pertanyaan ini ke pemilik untuk konfirmasi. [TERUSKAN]",
+   "latensi": 11.468142747879028,
+   "token_in": 819,
+   "token_out": 251,
+   "konteks": [
+    "LM-02",
+    "LM-03",
+    "MM-04",
+    "KM-02"
+   ],
+   "putaran": 2,
+   "no": 22,
+   "pertanyaan": "Lemari pakaian 4 pintu harganya berapa?",
+   "mode": "rag",
+   "tipe": "tidak_ada",
+   "benar": true
+  },
+  {
+   "jawaban": "Mohon maaf, untuk harga lemari pakaian 4 pintu belum bisa saya pastikan saat ini. Saya akan teruskan pertanyaan Bapak/Ibu ke pemilik workshop untuk informasi harga lengkapnya. [TERUSKAN]",
+   "latensi": 9.90446138381958,
+   "token_in": 139,
+   "token_out": 172,
+   "konteks": [],
+   "putaran": 2,
+   "no": 22,
+   "pertanyaan": "Lemari pakaian 4 pintu harganya berapa?",
+   "mode": "tanpa_rag",
+   "tipe": "tidak_ada",
+   "benar": true
+  },
+  {
+   "jawaban": "Mohon maaf, pilihan kayu mahoni dan selisih harganya belum tersedia dalam informasi kami. Saya teruskan pertanyaan ini ke pemilik workshop untuk konfirmasi. [TERUSKAN]",
+   "latensi": 7.11245322227478,
+   "token_in": 816,
+   "token_out": 181,
+   "konteks": [
+    "LM-03",
+    "LM-02",
+    "KM-02",
+    "KM-01"
+   ],
+   "putaran": 2,
+   "no": 23,
+   "pertanyaan": "Kalau pakai kayu mahoni lebih murah berapa?",
+   "mode": "rag",
+   "tipe": "tidak_ada",
+   "benar": true
+  },
+  {
+   "jawaban": "Mohon maaf, untuk selisih harga kayu mahoni dibanding jati belum bisa kami pastikan karena tergantung model dan ukuran. Saya akan teruskan pertanyaan ini ke pemilik agar mendapat rincian harga yang tepat. [TERUSKAN]",
+   "latensi": 6.173837184906006,
+   "token_in": 138,
+   "token_out": 222,
+   "konteks": [],
+   "putaran": 2,
+   "no": 23,
+   "pertanyaan": "Kalau pakai kayu mahoni lebih murah berapa?",
+   "mode": "tanpa_rag",
+   "tipe": "tidak_ada",
+   "benar": true
+  },
+  {
+   "jawaban": "Mohon maaf, kitchen set tidak termasuk produk/layanan yang tercantum dalam informasi kami. Saya akan teruskan permintaan ini ke pemilik untuk dikonfirmasi. [TERUSKAN]",
+   "latensi": 9.543128967285156,
+   "token_in": 833,
+   "token_out": 224,
+   "konteks": [
+    "KT-321",
+    "LM-03",
+    "LM-02",
+    "BF-01"
+   ],
+   "putaran": 2,
+   "no": 24,
+   "pertanyaan": "Bisa sekalian pasang kitchen set di rumah saya?",
+   "mode": "rag",
+   "tipe": "tidak_ada",
+   "benar": true
+  },
+  {
+   "jawaban": "Bisa, Kak. Kami melayani pembuatan sekaligus pemasangan kitchen set di rumah, namun perlu dicek dulu lokasi dan jadwalnya. Mohon kirim alamat lengkap serta ukuran ruang dapur. Untuk kepastian biaya dan survei, saya teruskan ke pemilik. [TERUSKAN]",
+   "latensi": 11.584885120391846,
+   "token_in": 136,
+   "token_out": 393,
+   "konteks": [],
+   "putaran": 2,
+   "no": 24,
+   "pertanyaan": "Bisa sekalian pasang kitchen set di rumah saya?",
+   "mode": "tanpa_rag",
+   "tipe": "tidak_ada",
+   "benar": true
+  }
+ ]
+}

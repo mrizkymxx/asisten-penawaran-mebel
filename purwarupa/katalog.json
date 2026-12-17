@@ -1,0 +1,30 @@
+{
+ "toko": "Workshop Mebel Jati Tahunan (contoh)",
+ "catatan": "Harga dan spesifikasi adalah data contoh (asumsi) untuk purwarupa.",
+ "produk": [
+  {"kode": "KM-01", "nama": "Kursi makan jati minimalis", "kategori": "kursi", "ukuran": "45 x 50 x 95 cm", "bahan": "jati TPK grade A", "finishing": "natural doff / walnut", "harga": 1150000, "lama_produksi_hari": 10},
+  {"kode": "KM-02", "nama": "Kursi makan jati jok kain", "kategori": "kursi", "ukuran": "46 x 52 x 98 cm", "bahan": "jati TPK grade A, jok busa + kain oscar", "finishing": "natural doff / walnut / hitam", "harga": 1450000, "lama_produksi_hari": 12},
+  {"kode": "MM-06", "nama": "Meja makan jati 6 kursi", "kategori": "meja", "ukuran": "180 x 90 x 76 cm", "bahan": "jati TPK grade A, daun meja solid 3 cm", "finishing": "natural doff / walnut", "harga": 6500000, "lama_produksi_hari": 18},
+  {"kode": "MM-04", "nama": "Meja makan jati 4 kursi bundar", "kategori": "meja", "ukuran": "diameter 110 x 76 cm", "bahan": "jati TPK grade A", "finishing": "natural doff / walnut", "harga": 4250000, "lama_produksi_hari": 14},
+  {"kode": "LM-03", "nama": "Lemari pakaian jati 3 pintu", "kategori": "lemari", "ukuran": "150 x 60 x 200 cm", "bahan": "jati TPK grade B, panel belakang multiplek jati", "finishing": "natural doff / salak brown", "harga": 9000000, "lama_produksi_hari": 25},
+  {"kode": "LM-02", "nama": "Lemari pakaian jati 2 pintu", "kategori": "lemari", "ukuran": "100 x 55 x 190 cm", "bahan": "jati TPK grade B", "finishing": "natural doff / salak brown", "harga": 6200000, "lama_produksi_hari": 20},
+  {"kode": "BF-01", "nama": "Bufet TV jati 160", "kategori": "bufet", "ukuran": "160 x 45 x 55 cm", "bahan": "jati TPK grade A", "finishing": "natural doff / walnut / hitam", "harga": 4000000, "lama_produksi_hari": 12},
+  {"kode": "BF-02", "nama": "Bufet TV jati 200 laci 4", "kategori": "bufet", "ukuran": "200 x 45 x 55 cm", "bahan": "jati TPK grade A, rel laci full extension", "finishing": "natural doff / walnut", "harga": 5300000, "lama_produksi_hari": 15},
+  {"kode": "KT-321", "nama": "Set kursi tamu jati 3-2-1 + meja", "kategori": "kursi tamu", "ukuran": "sofa 3 dudukan 190 cm, meja 110 x 60 cm", "bahan": "jati TPK grade A, jok busa rebonded", "finishing": "natural doff / walnut", "harga": 8500000, "lama_produksi_hari": 22},
+  {"kode": "DP-01", "nama": "Dipan jati 160 x 200", "kategori": "tempat tidur", "ukuran": "untuk kasur 160 x 200 cm", "bahan": "jati TPK grade B", "finishing": "natural doff / salak brown", "harga": 5200000, "lama_produksi_hari": 16},
+  {"kode": "DP-02", "nama": "Dipan jati 180 x 200 ukir Jepara", "kategori": "tempat tidur", "ukuran": "untuk kasur 180 x 200 cm", "bahan": "jati TPK grade A, ukiran motif daun", "finishing": "natural doff / salak brown", "harga": 8800000, "lama_produksi_hari": 30},
+  {"kode": "NK-01", "nama": "Nakas jati 2 laci", "kategori": "nakas", "ukuran": "50 x 40 x 55 cm", "bahan": "jati TPK grade A", "finishing": "natural doff / walnut", "harga": 1350000, "lama_produksi_hari": 8},
+  {"kode": "RB-01", "nama": "Rak buku jati 5 susun", "kategori": "rak", "ukuran": "90 x 35 x 180 cm", "bahan": "jati TPK grade B", "finishing": "natural doff", "harga": 2900000, "lama_produksi_hari": 10},
+  {"kode": "MK-01", "nama": "Meja kerja jati 120", "kategori": "meja", "ukuran": "120 x 60 x 75 cm", "bahan": "jati TPK grade A, 1 laci", "finishing": "natural doff / walnut", "harga": 2600000, "lama_produksi_hari": 10},
+  {"kode": "MT-01", "nama": "Meja teras jati + 2 kursi", "kategori": "outdoor", "ukuran": "meja diameter 60 cm", "bahan": "jati TPK grade B", "finishing": "teak oil outdoor", "harga": 2400000, "lama_produksi_hari": 9}
+ ],
+ "kebijakan": [
+  {"topik": "pembayaran", "isi": "Uang muka (DP) 50% saat pesanan disepakati, pelunasan sebelum barang dikirim. Transfer ke rekening atas nama toko."},
+  {"topik": "pengiriman", "isi": "Pengiriman area Jepara gratis. Luar Jepara memakai ekspedisi truk/kargo, ongkos ditanggung pembeli sesuai tarif ekspedisi. Barang dibungkus plastik bubble dan kardus sudut."},
+  {"topik": "garansi", "isi": "Garansi konstruksi 1 tahun untuk sambungan lepas atau rusak akibat produksi. Tidak berlaku untuk kerusakan karena air, rayap di lokasi pembeli, atau kesalahan pemakaian."},
+  {"topik": "custom", "isi": "Ukuran dan finishing bisa disesuaikan. Perubahan ukuran lebih dari 20% dihitung ulang harganya dan dikonfirmasi pemilik. Pesanan custom menambah lama produksi sekitar 5 hari."},
+  {"topik": "finishing", "isi": "Pilihan warna finishing: natural doff, walnut, salak brown, hitam. Finishing memakai melamin berbahan dasar air untuk produk dalam ruangan dan teak oil untuk produk luar ruangan."},
+  {"topik": "jam operasional", "isi": "Workshop buka Senin sampai Sabtu pukul 08.00 sampai 16.00 WIB. Kunjungan langsung ke workshop di Kelurahan Tahunan, Jepara bisa dijadwalkan."},
+  {"topik": "antrean produksi", "isi": "Perkiraan tanggal jadi = lama produksi produk ditambah antrean produksi saat ini 4 hari kerja (diperbarui harian dari jadwal produksi)."}
+ ]
+}

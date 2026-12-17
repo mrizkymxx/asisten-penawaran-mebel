@@ -1,0 +1,9 @@
+{
+  "name": "asisten-mebel",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-01",
+  "rules": [{ "type": "Text", "globs": ["**/*.html"], "fallthrough": true }],
+  "routes": [{ "pattern": "asisten-mebel.muhammadrizky.tech", "custom_domain": true }],
+  "workers_dev": true,
+  "vars": { "SANDBASE_BASE_URL": "https://api.sandbase.ai/v1" }
+}

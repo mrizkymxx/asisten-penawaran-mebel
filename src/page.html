@@ -1,0 +1,61 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Asisten Penawaran Mebel · Purwarupa</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#d9dbd5;display:flex;justify-content:center}
+.app{width:100%;max-width:460px;height:100dvh;display:flex;flex-direction:column;background:#efeae2}
+header{background:#1f6f43;color:#fff;padding:10px 14px;display:flex;gap:12px;align-items:center}
+.av{width:38px;height:38px;border-radius:50%;background:#fff;color:#1f6f43;display:grid;place-items:center;font-weight:700;flex:none}
+header b{font-size:15px}header small{opacity:.85;display:block;font-size:12px}
+.tabs{display:flex;background:#1f6f43}.tabs button{flex:1;border:0;background:none;color:#cfe6d8;padding:8px;font-size:13px;font-weight:600;cursor:pointer;border-bottom:3px solid transparent}
+.tabs button.on{color:#fff;border-color:#fff}
+#log{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:6px}
+.m{max-width:85%;padding:7px 10px;border-radius:8px;font-size:14px;line-height:1.42;white-space:pre-wrap;box-shadow:0 1px .5px #0002}
+.u{align-self:flex-end;background:#d9fdd3}.b{align-self:flex-start;background:#fff}
+.t{font-size:10.5px;color:#667;text-align:right;margin-top:3px}
+.tag{display:inline-block;background:#fde2e2;color:#a33;border-radius:4px;padding:1px 6px;font-size:11px;margin-top:5px}
+.ok{display:inline-block;background:#fff4cf;color:#7a5b00;border-radius:4px;padding:1px 6px;font-size:11px;margin-top:5px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:6px 10px}
+.chips button{flex:none;border:1px solid #1f6f43;background:#fff;color:#1f6f43;border-radius:14px;padding:5px 10px;font-size:12px;cursor:pointer}
+form.chat{display:flex;gap:8px;padding:8px;background:#f0f2f5}form.chat input{flex:1;border:0;border-radius:20px;padding:10px 14px;font-size:14px}
+form.chat button{border:0;border-radius:50%;width:42px;height:42px;background:#1f6f43;color:#fff;font-size:18px;cursor:pointer}
+#quote{flex:1;overflow:auto;padding:12px;display:none}
+.card{background:#fff;border-radius:10px;padding:12px;margin-bottom:10px;box-shadow:0 1px .5px #0002}
+.row{display:flex;gap:6px;align-items:center;margin:6px 0}.row select,.row input{border:1px solid #ccd;border-radius:6px;padding:7px;font-size:13px}
+.row select.p{flex:1;min-width:0}.row input.q{width:54px}.row select.f{width:110px}
+label{font-size:12px;color:#556;display:block;margin-top:8px}.full{width:100%;border:1px solid #ccd;border-radius:6px;padding:8px;font-size:13px}
+.btn{border:0;background:#1f6f43;color:#fff;border-radius:8px;padding:10px 14px;font-size:14px;cursor:pointer;width:100%;margin-top:10px}
+.lnk{border:0;background:none;color:#1f6f43;font-size:13px;cursor:pointer;padding:4px 0}
+pre{white-space:pre-wrap;font-family:inherit;font-size:13.5px;margin:0}
+.foot{font-size:10.5px;color:#667;text-align:center;padding:4px 8px 8px}
+</style></head><body><div class="app">
+<header><div class="av">MJ</div><div><b>Mebel Jati Tahunan</b><small>Asisten Penawaran · dijawab dari katalog toko</small></div></header>
+<div class="tabs"><button class="on" data-v="chat">Chat</button><button data-v="quote">Buat Penawaran</button></div>
+<div id="log"><div class="m b">Halo! Saya asisten workshop mebel jati Tahunan, Jepara. Silakan tanya harga, ukuran, warna, lama produksi, pembayaran, atau pengiriman.<div class="t">asisten</div></div></div>
+<div class="chips" id="chips"><button>Harga kursi makan jati minimalis?</button><button>Lemari 3 pintu finishingnya apa saja?</button><button>Bufet TV 160 jadi berapa hari?</button><button>Bisa diskon 15% beli 10 kursi?</button><button>Kirim ke Semarang ongkirnya gimana?</button></div>
+<form class="chat" id="f"><input id="q" placeholder="Ketik pesan" autocomplete="off" maxlength="300"><button aria-label="Kirim">&#10148;</button></form>
+<div id="quote"><div class="card"><b>Draf penawaran</b><div id="items"></div><button class="lnk" id="add">+ tambah produk</button>
+<label>Nama pembeli</label><input class="full" id="nama" value="Ibu Sari"><label>Tujuan kirim</label><input class="full" id="tujuan" value="Kudus">
+<button class="btn" id="go">Susun draf penawaran</button></div><div id="out"></div></div>
+<div class="foot">Purwarupa tugas Kecerdasan Buatan · Muhammad Rizky (231250000522) · data katalog adalah contoh</div></div>
+<script>
+const $=s=>document.querySelector(s),log=$('#log');let PROD=[];
+function bubble(txt,cls,meta,badge){const d=document.createElement('div');d.className='m '+cls;d.textContent=txt.replace('[TERUSKAN]','').trim();
+ if(txt.includes('[TERUSKAN]')){const s=document.createElement('div');s.className='tag';s.textContent='diteruskan ke pemilik';d.appendChild(s)}
+ if(meta){const m=document.createElement('div');m.className='t';m.textContent=meta;d.appendChild(m)}log.appendChild(d);log.scrollTop=1e9;return d}
+async function ask(q){bubble(q,'u');const w=bubble('mengetik…','b');
+ try{const r=await fetch('/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q})});const j=await r.json();w.remove();
+ bubble(j.text,'b',(j.sec?j.sec.toFixed(1)+' dtk':'')+(j.src?' · konteks: '+j.src.join(', '):''))}catch(e){w.remove();bubble('Koneksi gagal. [TERUSKAN]','b')}}
+$('#f').onsubmit=e=>{e.preventDefault();const v=$('#q').value.trim();if(v){ask(v);$('#q').value=''}};
+document.querySelectorAll('#chips button').forEach(b=>b.onclick=()=>ask(b.textContent));
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
+ const c=b.dataset.v==='chat';log.style.display=c?'flex':'none';$('#chips').style.display=c?'flex':'none';$('#f').style.display=c?'flex':'none';$('#quote').style.display=c?'none':'block'});
+function row(kode='KM-02',qty=6){const d=document.createElement('div');d.className='row';
+ d.innerHTML=`<select class="p">${PROD.map(p=>`<option value="${p.kode}" ${p.kode===kode?'selected':''}>${p.nama}</option>`).join('')}</select><input class="q" type="number" min="1" max="50" value="${qty}"><select class="f"><option>walnut</option><option>natural doff</option><option>salak brown</option><option>hitam</option></select>`;$('#items').appendChild(d)}
+fetch('/katalog').then(r=>r.json()).then(k=>{PROD=k.produk;row('KM-02',6);row('MM-06',1)});
+$('#add').onclick=()=>row(PROD[0].kode,1);
+$('#go').onclick=async()=>{const item=[...document.querySelectorAll('#items .row')].map(r=>[r.querySelector('.p').value,+r.querySelector('.q').value,r.querySelector('.f').value]);
+ const o=$('#out');o.innerHTML='<div class="card">Menyusun draf…</div>';
+ try{const r=await fetch('/quote',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({item,nama:$('#nama').value,tujuan:$('#tujuan').value})});const j=await r.json();
+ o.innerHTML='';const a=document.createElement('div');a.className='card';a.innerHTML='<b>Angka dihitung sistem</b>';const p1=document.createElement('pre');p1.textContent=j.fakta||'';a.appendChild(p1);o.appendChild(a);
+ const b=document.createElement('div');b.className='card';b.innerHTML='<b>Draf pesan (GenAI)</b>';const p2=document.createElement('pre');p2.textContent=j.text;b.appendChild(p2);
+ const s=document.createElement('div');s.className='ok';s.textContent='menunggu persetujuan pemilik sebelum dikirim'+(j.sec?' · '+j.sec.toFixed(1)+' dtk':'');b.appendChild(s);o.appendChild(b)}catch(e){o.innerHTML='<div class="card">Gagal menyusun draf.</div>'}};
+</script></body></html>
